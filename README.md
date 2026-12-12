@@ -4,21 +4,26 @@
 
 I wanted to find new music by figuring out what grabs me in the first five seconds of a song. I picked *The Other Side of Paradise* by Glass Animals and asked Codex to listen. The first surprise was how many ways we could get a **playing** song without getting a **listenable** sample into the model.
 
-**[Read the engineering log](evidence/setup.md)** · [Run the blind test](#run-a-fresh-blind-check) · [Review the two trials](evidence/trials.json)
+## Testing levels
 
-**[Try the 20-second pipeline](#try-the-20-second-pipeline)** · [Adapt my daily capability monitor](templates/capability-monitor.md)
+<!-- When publishing a level, add its verified dashboard link, status, exact scores and evidence here. -->
 
-**[Explore the interactive dashboard](https://angry-tacoz.github.io/ai-audio-capability-lab/)** · [Comparison protocol](COMPARISON.md) · [Listening rules](evidence/pitch60/README.md)
+Select a level to play the clips and inspect individual predictions. Scores count complete pitch orders ranked correctly.
 
-**[Level 2 · 20 Hz spacing](https://angry-tacoz.github.io/ai-audio-capability-lab/#level2)** · Across four batches, listening matched 2/24 orders, visual reading 21/24 and FFT 24/24. [Results and limitations](evidence/level2-batch-04/README.md)
+| Interactive dashboard | Status | Native audio | Spectrogram | FFT | Evidence |
+|---|---|---:|---:|---:|---|
+| [Level 1 · Wide intervals](https://angry-tacoz.github.io/ai-audio-capability-lab/#level1) | Paused at 12 of 60 | 12/12 | 12/12 | 12/12 | [Rules and results](evidence/pitch60/README.md) |
+| [Level 2 · Close pitches](https://angry-tacoz.github.io/ai-audio-capability-lab/#level2) | Complete · 4 batches | 2/24 | 21/24 | 24/24 | [Results and limitations](evidence/level2-batch-04/README.md) |
 
-| Level 1 · paused | Exact orders | Correct positions |
-|---|---:|---:|
-| Native audio | 12/12 | 36/36 |
-| FFT frequency detector | 12/12 | 36/36 |
-| Spectrogram and waveform | 12/12 | 36/36 |
+Level 1 repeated six distinct signals in one chat. Level 2 used 18 distinct signals with 20 Hz between adjacent pitches. Only the 600 Hz set was repeated.
 
-All three methods tied on six distinct signals repeated over 12 trials. The same chat had prior exposure to the task. This pilot found no accuracy gain for direct listening. The two exploratory checks below are separate.
+**Level 2 batches** · [600 Hz pilot](evidence/level2/README.md) · [600 Hz replication](evidence/level2-batch-02/README.md) · [500 Hz](evidence/level2-batch-03/README.md) · [800 Hz](evidence/level2-batch-04/README.md)
+
+## Explore the experiment
+
+[Engineering log](evidence/setup.md) · [Comparison protocol](COMPARISON.md) · [Two exploratory trials](evidence/trials.json) · [Run a blind test](#run-a-fresh-blind-check)
+
+[Try the 20-second pipeline](#try-the-20-second-pipeline) · [Adapt my daily capability monitor](templates/capability-monitor.md)
 
 ## How we got from a link to a listening test
 
@@ -105,6 +110,6 @@ See [verification notes](evidence/segments.md) for what was tested and how this 
 
 ## Why we paused Level 1
 
-Paused on December 12, 2026 after seeing 12/60 results. All three methods ranked all six distinct signals correctly. This apparent ceiling motivated a post-hoc stop to prioritize closer pitches. The original schedule and 48 unused trials remain private for possible reliability testing. No claim of perfect reliability follows. See [Level 2](evidence/level2/README.md). See the [comparison design and musical preference follow-up](COMPARISON.md).
+Paused on December 12, 2026 after seeing 12/60 results. All three methods ranked all six distinct signals correctly. This apparent ceiling motivated a post-hoc stop to prioritize closer pitches. The original schedule and 48 unused trials remain private for possible reliability testing. No claim of perfect reliability follows. See the [Level 2 findings](evidence/level2-batch-04/README.md) and the [comparison design and musical preference follow-up](COMPARISON.md).
 
 I directed the investigation, selected the listening examples and requested the verification and automation. Codex assisted with implementation, measurements and test execution.
