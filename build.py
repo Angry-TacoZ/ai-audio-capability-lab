@@ -4,9 +4,13 @@ from pathlib import Path
 from compare import ROOT, load, read_clip, detect, judge, plot
 
 
-def collect(close=False):
+def close_folder(batch):
+    return ROOT.parent / ("level2" if batch == 1 else f"level2-batch-{batch:02}")
+
+
+def collect(close=False, batch=1):
     data = []
-    files = [ROOT.parent / "level2/comparison.json"] if close else sorted(ROOT.glob("batch-*/comparison.json"))
+    files = [close_folder(batch) / "comparison.json"] if close else sorted(ROOT.glob("batch-*/comparison.json"))
     for file in files:
         folder = file.parent
         rows = load(file)["rows"]
@@ -23,19 +27,23 @@ def collect(close=False):
             for r in (a, b["visual"], b["dsp"]):
                 for k, v in judge(a["expected"], r["prediction"]).items():
                     assert r.get(k, "valid") == v
-            data.append(dict(**b, audio=a, level=2 if close else 1))
+            data.append(dict(**b, audio=a, batch=batch if close else (a["trial"]-1)//6+1, level=2 if close else 1))
     return data
 
 
 if __name__ == "__main__":
-    data = collect() + collect(True)
+    data = collect()
+    for batch in range(1, 4):
+        data.extend(collect(True, batch))
     out = Path("docs")
     out.mkdir(exist_ok=True)
     for row in data:
         n = row["trial"]
-        folder = ROOT.parent / "level2" if row["level"] == 2 else ROOT / f"batch-{(n-1)//6+1:02}"
+        folder = close_folder(row["batch"]) if row["level"] == 2 else ROOT / f"batch-{(n-1)//6+1:02}"
         path = folder / f"{n:02}.wav"
         row["image"] = ("close-" if row["level"] == 2 else "") + f"{n}.png"
+        if row["level"] == 2 and row["batch"] > 1:
+            row["image"] = f"close-b{row['batch']}-{n}.png"
         plot(read_clip(path, row["sha256"]), out / row["image"])
         row["wav"] = base64.b64encode(path.read_bytes()).decode()
     page = Path("templates/dashboard.html").read_text(encoding="utf-8-sig")

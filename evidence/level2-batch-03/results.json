@@ -1,0 +1,110 @@
+[
+  {
+    "trial": 1,
+    "expected": [
+      "high",
+      "middle",
+      "low"
+    ],
+    "sha256": "41c8ae2d8de917ae51418ad50c895a2f636f3895b379d299d68e3dfb7c54309b",
+    "prediction": [
+      "middle",
+      "high",
+      "low"
+    ],
+    "positions_correct": 1,
+    "exact": false,
+    "status": "valid",
+    "seconds": 3.5370030403137207
+  },
+  {
+    "trial": 2,
+    "expected": [
+      "high",
+      "low",
+      "middle"
+    ],
+    "sha256": "5ca0e5044386108624036aeb25e176d690122717de9eb33c61256a1765f6291e",
+    "prediction": [
+      "high",
+      "middle",
+      "low"
+    ],
+    "positions_correct": 1,
+    "exact": false,
+    "status": "valid",
+    "seconds": 2.7048680782318115
+  },
+  {
+    "trial": 3,
+    "expected": [
+      "low",
+      "high",
+      "middle"
+    ],
+    "sha256": "f8fda18ff5e2c50d9b2edcdefb99811609fecdfa024853035e7ce9609e7cc05b",
+    "prediction": [
+      "middle",
+      "low",
+      "high"
+    ],
+    "positions_correct": 0,
+    "exact": false,
+    "status": "valid",
+    "seconds": 3.3760766983032227
+  },
+  {
+    "trial": 4,
+    "expected": [
+      "middle",
+      "low",
+      "high"
+    ],
+    "sha256": "7ea514c2b5cdb627a030205810c54c75da547ea424e7a97eec5d7b36920a389a",
+    "prediction": [
+      "low",
+      "high",
+      "middle"
+    ],
+    "positions_correct": 0,
+    "exact": false,
+    "status": "valid",
+    "seconds": 3.0008788108825684
+  },
+  {
+    "trial": 5,
+    "expected": [
+      "low",
+      "middle",
+      "high"
+    ],
+    "sha256": "53edd278623122084735e82e3e5ea069cd81b6b1119d9882af134302362e87c0",
+    "prediction": [
+      "high",
+      "low",
+      "middle"
+    ],
+    "positions_correct": 0,
+    "exact": false,
+    "status": "valid",
+    "seconds": 2.8789279460906982
+  },
+  {
+    "trial": 6,
+    "expected": [
+      "middle",
+      "high",
+      "low"
+    ],
+    "sha256": "b493a866e23974b3bd140eb69b5745c66a0daa730e77d7438c1cccb9f1f72092",
+    "prediction": [
+      "low",
+      "middle",
+      "high"
+    ],
+    "positions_correct": 0,
+    "exact": false,
+    "status": "valid",
+    "seconds": 3.6546130180358887
+  }
+]

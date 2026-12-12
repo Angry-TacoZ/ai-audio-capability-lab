@@ -35,3 +35,14 @@ class Comparison(unittest.TestCase):
         for name, exact, positions in [("audio", 1, 6), ("visual", 6, 18), ("dsp", 6, 18)]:
             self.assertEqual(sum(r[name]["exact"] for r in rows), exact)
             self.assertEqual(sum(r[name]["positions_correct"] for r in rows), positions)
+
+    def test_lower_range(self):
+        rows = collect(True, 3)
+        self.assertEqual(len({tuple(r["dsp"]["peaks"]) for r in rows}), 6)
+        for r in rows:
+            path = ROOT.parent / "level2-batch-03" / f"{r['trial']:02}.wav"
+            samples = read_clip(path, r["sha256"])
+            rises = ((samples[:, :9599] <= 0) & (samples[:, 1:9600] > 0)).sum(axis=1)
+            self.assertEqual(sorted(rises / 0.4), [480, 500, 520])
+            self.assertEqual(list(rises / 0.4), r["dsp"]["peaks"])
+            self.assertFalse(samples[:, 9600:].any())
