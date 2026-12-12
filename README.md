@@ -2,9 +2,22 @@
 
 **James Lane · AI audio evaluation · December 12, 2026**
 
-I asked Codex to help me understand why a particular five-second opening grabbed me. It could measure the bass and the gaps. After an audio transfer failed, it was unsure whether it could listen directly. I challenged that assumption and asked it to check the new model documentation and demonstrate the capability.
+I wanted to find new music by figuring out what grabs me in the first five seconds of a song. I picked *The Other Side of Paradise* by Glass Animals and asked Codex to listen. The first surprise was how many ways we could get a **playing** song without getting a **listenable** sample into the model.
 
-[OpenAI describes direct sound perception in GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/). A short WAV delivered through an audio-capable tool worked in my session. Could it also get a simple listening task right?
+**[Read the engineering log](evidence/setup.md)** · [Run the blind test](#run-a-fresh-blind-check) · [Review the two trials](evidence/trials.json)
+
+## How we got from a link to a listening test
+
+| What we tried | What happened | What I asked us to try next |
+| --- | --- | --- |
+| YouTube Music link and offline download | The web tool couldn't open the link. Ten browser storage files produced zero decoded audio samples. | Could we capture what the computer was already playing? |
+| Windows speaker loopback | We measured a signal, but the audio item was omitted. Later attempts to catch the opening returned no usable clip even as the player clock advanced. | Could a screen recording give us a repeatable source? |
+| Screen recording | The first window capture was black. Switching capture methods and recording speaker audio separately gave us a verified 5:21 file. | Could the model hear the file directly, beyond measuring frequencies? |
+| Native audio input | A short WAV worked. A 40-second transfer was truncated. We divided the recording into 16 clips and checked each payload before delivery. | Could we test accuracy against an answer we knew? |
+
+The turning point was questioning the assistant's account of its own capabilities. I remembered the Astra release announcement and asked Codex to check it. We had been treating a missing tool result as evidence about the model. A small test gave us a way to separate those questions.
+
+[OpenAI describes direct sound perception in GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/). I wanted to see whether that translated into a correct answer on a simple listening task.
 
 ## Two checks, two different outcomes
 
@@ -44,7 +57,7 @@ Replay regenerates the historical tone sequences in runs/replay and recomputes s
 
 In the opening of *The Other Side of Paradise* by Glass Animals, FFmpeg measured roughly 0.54 seconds of near silence before a bass entrance. Direct audio added a description of a breathy sound, a swelling synth and a sharp snap. I could then ask whether the timing, texture or contrast drew me in. That description is a listening impression, not a verified instrument label.
 
-The original Windows workflow captured speaker output with WASAPI loopback. A 40-second encoded transfer was truncated, so we sent 16 shorter WAV segments covering a 5:21 recording. The observed 39-second interval included extraction, tool calls and delivery of an existing file. It does not measure inference throughput or eliminate the original playback time.
+I then marked two moments in *The Hype (Berlin)* by twenty one pilots. Comparing the same vocal phrase around 0:27 and 1:41 drew attention to a drum hit that recedes on the repeat. That gave me a more specific idea to test across songs: do I like the pitch change itself, or the space the arrangement gives it? I haven't established that this predicts my preferences.
 
 I expanded an existing daily monitor to check official releases, try safe local tests where supported and record working methods and limitations for later sessions. GPT-6 Luna was configured for the 8 AM checks. The automation is local and separate from this repository. Its configuration was verified, not its future results.
 
