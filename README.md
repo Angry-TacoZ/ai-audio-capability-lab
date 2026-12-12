@@ -1,0 +1,67 @@
+# Can an AI hear what hooks me in a song?
+
+**James Lane · AI audio evaluation · December 12, 2026**
+
+I asked Codex to help me understand why a particular five-second opening grabbed me. It could measure the bass and the gaps. After an audio transfer failed, it was unsure whether it could listen directly. I challenged that assumption and asked it to check the new model documentation and demonstrate the capability.
+
+[OpenAI describes direct sound perception in GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/). A short WAV delivered through an audio-capable tool worked in my session. Could it also get a simple listening task right?
+
+## Two checks, two different outcomes
+
+| Trial | Generated pitches in Hz | Reported order | Exact match |
+| --- | --- | --- | --- |
+| 1 | 1200 → 300 → 600 | high → low → middle | Yes, self-reported |
+| 2 | 300 → 1200 → 600 | middle → high → low | No, 1 of 3 positions |
+
+[Trial evidence](evidence/trials.json) records both outcomes. The first answer comes from a session summary. I cannot independently verify when it was made. The second prediction was recorded before revealing the key. Neither run had an independently verified model build ID. The original sessions used ad hoc Python generators. This repo reconstructs those inputs and scores.
+
+**What I learned:** successful delivery, perceptual accuracy and personal usefulness are separate questions. Two attempts cannot estimate reliability. Random guessing has a 1 in 6 chance of an exact match. No previous model was tested head to head.
+
+## Run a fresh blind check
+
+Use Python 3.10+ in the repository root. The core lab needs only the standard library. It never calls an API.
+
+1. Run `python lab.py new runs/first` to create a randomized 1.5-second clip and a separate answer key.
+2. Give only `runs/first/clip.wav` to a listener or an audio-capable model in a separate session without file or tool access. Keep the key and all examples hidden. For a direct listening test, exclude spectrum analysis and code execution.
+3. Ask this question and save the response before scoring.
+
+> You will hear three tones, one each of low, middle and high pitch. List the three labels in playback order. If audio is unavailable, say unavailable.
+
+4. Enter the three labels in the order returned. Example syntax: `python lab.py score runs/first high low middle`. The command writes result.json once. A wrong answer is a valid result. Record unavailable audio, refusals and malformed output separately. Never guess on the listener’s behalf.
+
+Use a new folder for each attempt. Record the model ID shown by the client, date, input path, response and whether any tools were used. The key is a local file, so sharing the folder defeats blinding.
+
+## Reproduce the evidence
+
+~~~sh
+python replay.py
+python -m unittest -v
+~~~
+
+Replay regenerates the historical tone sequences in runs/replay and recomputes scores. It cannot reproduce a past model response. Each 24 kHz mono WAV contains three 400 ms sine tones, each followed by 100 ms of silence. Tests count rising zero crossings independently for all six permutations, check silence and WAV metadata, reject malformed labels, protect existing trials and verify the historical scores. CI runs only these offline tests.
+
+## What changed in the music experiment
+
+In the opening of *The Other Side of Paradise* by Glass Animals, FFmpeg measured roughly 0.54 seconds of near silence before a bass entrance. Direct audio added a description of a breathy sound, a swelling synth and a sharp snap. I could then ask whether the timing, texture or contrast drew me in. That description is a listening impression, not a verified instrument label.
+
+The original Windows workflow captured speaker output with WASAPI loopback. A 40-second encoded transfer was truncated, so we sent 16 shorter WAV segments covering a 5:21 recording. The observed 39-second interval included extraction, tool calls and delivery of an existing file. It does not measure inference throughput or eliminate the original playback time.
+
+I expanded an existing daily monitor to check official releases, try safe local tests where supported and record working methods and limitations for later sessions. GPT-6 Luna was configured for the 8 AM checks. The automation is local and separate from this repository. Its configuration was verified, not its future results.
+
+## Optional Windows capture
+
+The standalone helper is adapted from the session workflow. It is optional and outside the offline test suite. Use Python 3.14 on Windows with PyAudioWPatch and FFmpeg installed. It records **all sound on the default playback device**, including notifications or calls. Close unrelated audio, use only material you have permission to record and keep the results private. It selects a loopback endpoint and does not open a microphone.
+
+~~~powershell
+py -3.14 -m pip install PyAudioWPatch==0.2.12.9
+py -3.14 capture_windows.py --seconds 10 --confirm-speaker-capture
+ffmpeg -n -i runs/speakers.wav -t 5 -ac 1 -ar 16000 runs/sample.wav
+~~~
+
+Play a local synthetic clip while capture is active. Silent devices may deliver fewer samples. Check the reported duration. Move any old speakers.wav before repeating. No commercial recordings, account data or private conversations are included.
+
+## Next experiment
+
+Preselect 60 trials balanced across the six pitch orders. Keep the key with a separate operator. Compare direct audio with a deterministic frequency detector on the same inputs. Report exact matches, position errors, unavailable inputs and malformed responses separately. Repeat across model versions only when the client exposes comparable audio inputs.
+
+I directed the investigation, selected the listening examples and requested the verification and automation. Codex assisted with implementation, measurements and test execution.

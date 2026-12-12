@@ -1,0 +1,9 @@
+/output/
+/tmp/
+/runs/
+__pycache__/
+.venv/
+.env*
+*.wav
+*.mp4
+*.raw

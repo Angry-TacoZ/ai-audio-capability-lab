@@ -1,0 +1,4 @@
+[
+  {"trial": 1, "hz": [1200,300,600], "prediction": ["high","low","middle"], "exact": true, "positions_correct": 3, "evidence": "Earlier session log reports this answer. No independent pre-reveal prediction record was retained."},
+  {"trial": 2, "hz": [300,1200,600], "prediction": ["middle","high","low"], "exact": false, "positions_correct": 1, "evidence": "Answer recorded before revealing the key in the follow-up session."}
+]
