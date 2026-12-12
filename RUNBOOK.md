@@ -24,7 +24,7 @@ await eval(load("present3"))(N)
 ```
 
 5. After each item run `py -3.14 level3.py answer N SLOT LABEL LABEL LABEL` with the actual zero-based slot and first prediction, or use the single word unavailable. Confirm saved or locked before the next call to `await eval(load("present3"))(N)`. A failed item counts as unavailable. If the route cannot function or context is compromised, record an interruption instead of filling in guesses.
-6. After slot 11 returns locked, run `py -3.14 level3.py finish N`. Verify status and summarize only that batch from evidence/level3/batch-NN/results.json. Check exact and position totals, unavailable or invalid responses, and all six measured dB values. Record deviations and known model settings in a local session note in that folder. Stop before the next batch. Do not commit, upload or display secrets or local paths.
+6. After slot 11 returns locked, run `py -3.14 level3.py finish N`. Verify status and summarize only that batch from evidence/level3/batch-NN/results.json. Check all six measured dB values. In the final response, include one table with separate columns for Native audio (audio), Visual (visual) and FFT baseline (fft). For each method report exact orders out of 6, exact-order accuracy, correct positions out of 18, invalid count and unavailable count. If any method is missing, flag it as unverified and keep its column. Record deviations and known model settings in a local session note in that folder. Stop before the next batch. Do not commit, upload or display secrets or local paths.
 
 ## Interrupted sessions
 
