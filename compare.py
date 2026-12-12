@@ -60,8 +60,9 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def prepare(folder):
-    rows = load(folder / "results.json")
+def prepare(folder, rows=None):
+    if rows is None:
+        rows = load(folder / "results.json")
     if len(rows) != 6:
         raise ValueError("complete batches only")
     work = Path("runs") / ("visual-" + folder.name)
@@ -78,6 +79,10 @@ def prepare(folder):
 
 def visual(folder, answer):
     work = Path("runs") / ("visual-" + folder.name)
+    present(work, answer, lambda i: work / f"{i}.png")
+
+
+def present(work, answer, path):
     for i in range(6):
         result = work / f"{i}.json"
         if result.exists():
@@ -92,7 +97,7 @@ def visual(folder, answer):
             if answer:
                 raise ValueError("start first")
             save(dispatch, time.time())
-            print((work / f"{i}.png").resolve())
+            print(path(i).resolve())
             return
     print("locked")
 

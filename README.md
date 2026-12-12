@@ -103,6 +103,6 @@ See [verification notes](evidence/segments.md) for what was tested and how this 
 
 ## Next experiment
 
-The remaining 48 trials will be reported separately from the retrospective pilot. See the [comparison design and musical preference follow-up](COMPARISON.md).
+Paused on December 12, 2026 after seeing 12/60 results. All three methods ranked all six distinct signals correctly. This apparent ceiling motivated a post-hoc stop to prioritize closer pitches. The original schedule and 48 unused trials remain private for possible reliability testing. No claim of perfect reliability follows. See [Level 2](evidence/level2/README.md). See the [comparison design and musical preference follow-up](COMPARISON.md).
 
 I directed the investigation, selected the listening examples and requested the verification and automation. Codex assisted with implementation, measurements and test execution.

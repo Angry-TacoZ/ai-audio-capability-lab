@@ -1,4 +1,6 @@
-# Relative pitch study · 12 of 60 complete
+# Relative pitch study · paused at 12 of 60
+
+Paused on December 12, 2026 after seeing 12/60 results. All three methods ranked all six distinct signals correctly. This apparent ceiling motivated a post-hoc stop to prioritize closer pitches. The original schedule and 48 unused trials remain private for possible reliability testing. No claim of perfect reliability follows.
 
 [Batch 02](batch-02/README.md) · [Compare methods](../../COMPARISON.md)
 

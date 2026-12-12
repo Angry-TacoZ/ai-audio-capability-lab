@@ -11,11 +11,11 @@ RATE = 24000
 PITCH = {"low": 300, "middle": 600, "high": 1200}
 
 
-def render(path, order):
+def render(path, order, pitches=PITCH):
     with wave.open(str(path), "wb") as out:
         out.setparams((1, 2, RATE, 0, "NONE", ""))
         for label in order:
-            hz = PITCH[label]
+            hz = pitches[label]
             samples = (int(8000 * math.sin(i * hz * math.pi / 12000))
                        for i in range(9600))
             out.writeframes(struct.pack("<9600h", *samples) + bytes(4800))

@@ -126,7 +126,7 @@ function render(event){
  const b=+$('#batch').value,m=$('#metric').value
  rows=data.filter(r=>!b||Math.ceil(r.trial/6)===b)
  const n=rows.length,total=n*(m==='exact'?1:3)
- $('#progress').textContent=data.length+' / 60 completed   ·   '+new Set(rows.map(r=>r.sha256)).size+' distinct signals'
+ $('#progress').textContent=data.length+' / 60 paused   ·   '+new Set(rows.map(r=>r.sha256)).size+' distinct signals'
  $('#bars').innerHTML=keys.map((k,i)=>{
  const a=rows.map(r=>r[k]),hits=a.reduce((s,r)=>s+Number(r[m]),0)
  const avg=a.reduce((s,r)=>s+(r.ms??r.seconds),0)/n

@@ -1,5 +1,7 @@
 # Comparing routes to the same answer
 
+Paused on December 12, 2026 after seeing 12/60 results. All three methods ranked all six distinct signals correctly. This apparent ceiling motivated a post-hoc stop to prioritize closer pitches. The original schedule and 48 unused trials remain private for possible reliability testing. No claim of perfect reliability follows.
+
 Design fixed after the first 12 listening trials at 0706864b993f2b1c507f427ab89bffb6c6725fd5, before running comparison methods. Treat those 12 as retrospective. Report 13–60 separately. Only use completed, locked batches. Preserve the [listening rules](evidence/pitch60/README.md). This compares workflows. No earlier model is running.
 
 * A · Direct listening. Reuse the saved response to each WAV.
