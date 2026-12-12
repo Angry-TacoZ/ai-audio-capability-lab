@@ -10,4 +10,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
+      - name: Install FFmpeg for synthetic audio conversion
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
       - run: python -m unittest -v

@@ -57,7 +57,7 @@ The 40-second failure occurred while transporting encoded data. We did not estab
 
 ## 5. Simplify the setup and test the listener
 
-For later songs we dropped screen capture. While playback continued, FFmpeg read finished sections of a growing WAV and delivered them as short clips. This let us replay a phrase alongside its repeat without waiting for the whole song. The [optional public helper](../capture_windows.py) is a bounded, standalone adaptation. It writes after capture and does not stream into a model.
+For later songs we dropped screen capture. While playback continued, FFmpeg read finished sections of a growing WAV and the session passed them to an audio input tool. This let us replay a phrase alongside its repeat without waiting for the whole song. The [public helper](../capture_windows.py) now queues incoming audio in memory and publishes finished clips during capture. It leaves delivery to the listener.
 
 Musical descriptions are hard to grade. We switched to synthetic tones with a known order, hid the key and asked for relative pitch. The [two records](trials.json) have different evidentiary strength. On the better-documented repeat the listener identified the highest tone but reversed the other two. That is why the [offline tests](../test_lab.py) check the generated audio and scorer independently of any claims about listening accuracy.
 
@@ -65,4 +65,4 @@ Musical descriptions are hard to grade. We switched to synthetic tones with a kn
 
 I added a standing instruction to check current documentation, try a safe example, and record what worked before declaring a capability unavailable. I also expanded my existing 8 AM update monitor to keep brief release notes and a separate local verification log. The monitor uses GPT-6 Luna at low reasoning effort. Its job includes flagging tests that require another model.
 
-The configuration was checked during setup. A scheduled run was still pending at that point. This repository's GitHub Actions workflow only runs the synthetic offline tests. It has no access to my desktop monitor.
+The configuration was checked during setup. A scheduled run was still pending at that point. The [sanitized template](../templates/capability-monitor.md) shows how to adapt the workflow. This repository's GitHub Actions workflow only runs the synthetic offline tests. It has no access to my desktop monitor.

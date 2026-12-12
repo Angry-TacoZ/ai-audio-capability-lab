@@ -6,6 +6,8 @@ I wanted to find new music by figuring out what grabs me in the first five secon
 
 **[Read the engineering log](evidence/setup.md)** · [Run the blind test](#run-a-fresh-blind-check) · [Review the two trials](evidence/trials.json)
 
+**[Try the 20-second pipeline](#try-the-20-second-pipeline)** · [Adapt my daily capability monitor](templates/capability-monitor.md)
+
 ## How we got from a link to a listening test
 
 | What we tried | What happened | What I asked us to try next |
@@ -61,17 +63,32 @@ I then marked two moments in *The Hype (Berlin)* by twenty one pilots. Comparing
 
 I expanded an existing daily monitor to check official releases, try safe local tests where supported and record working methods and limitations for later sessions. GPT-6 Luna was configured for the 8 AM checks. The automation is local and separate from this repository. Its configuration was verified, not its future results.
 
-## Optional Windows capture
+## Try the 20-second pipeline
 
-The standalone helper is adapted from the session workflow. It is optional and outside the offline test suite. Use Python 3.14 on Windows with PyAudioWPatch and FFmpeg installed. It records **all sound on the default playback device**, including notifications or calls. Close unrelated audio, use only material you have permission to record and keep the results private. It selects a loopback endpoint and does not open a microphone.
+You can test the same FFmpeg conversion path on any platform with Python and FFmpeg on PATH. These commands generate 41 seconds of synthetic audio with no speaker playback or model calls.
+
+~~~sh
+python lab.py new runs/demo
+ffmpeg -v error -n -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=41" -ac 2 runs/demo/source.wav
+python capture_windows.py --wav runs/demo/source.wav --segments runs/demo/clips
+~~~
+
+Expect three numbered files lasting **20, 20 and 1 seconds**. Offline replay processes the file as fast as possible. Use a fresh directory for every run. The test suite also checks that the first clip exists before the next block arrives. Without FFmpeg, two conversion tests skip locally.
+
+### Windows speaker capture
+
+Use Python 3.14 on Windows with PyAudioWPatch and FFmpeg installed. This records **all sound on the default playback device**, including notifications or calls. Close unrelated audio, use only material you have permission to record and keep the results private. It selects a loopback endpoint and does not open a microphone.
 
 ~~~powershell
 py -3.14 -m pip install PyAudioWPatch==0.2.12.9
-py -3.14 capture_windows.py --seconds 10 --confirm-speaker-capture
-ffmpeg -n -i runs/speakers.wav -t 5 -ac 1 -ar 16000 runs/sample.wav
+py -3.14 capture_windows.py --seconds 45 --segments runs/live --confirm-speaker-capture
 ~~~
 
-Play a local synthetic clip while capture is active. Silent devices may deliver fewer samples. Check the reported duration. Move any old speakers.wav before repeating. No commercial recordings, account data or private conversations are included.
+Play a synthetic clip while capture is active. The WASAPI callback queues PCM blocks while FFmpeg converts each completed 20 seconds into a 16 kHz mono WAV. A shorter tail is flushed on normal completion. A separate listener can open each file after the **Ready** message. No audio is uploaded. To repeat the listening step, provide each finished clip in order to an audio-capable client and ask for timestamped observations. Model access, transfer limits and response latency depend on the client.
+
+The time limit is wall time (up to 600 seconds). Some devices stop delivering samples during silence. Check the reported audio duration against elapsed time and discard incomplete runs or any run that ends in error. For a single original-format WAV, omit `--segments` and use at most 30 seconds. Move any old `runs/speakers.wav` before repeating.
+
+See [verification notes](evidence/segments.md) for what was tested and how this differs from the original session.
 
 ## Next experiment
 
