@@ -7,3 +7,5 @@ __pycache__/
 *.wav
 *.mp4
 *.raw
+/evidence/level3/batch-*/
+/evidence/level3/.lock/
