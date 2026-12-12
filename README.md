@@ -8,7 +8,15 @@ I wanted to find new music by figuring out what grabs me in the first five secon
 
 **[Try the 20-second pipeline](#try-the-20-second-pipeline)** · [Adapt my daily capability monitor](templates/capability-monitor.md)
 
-**[60-trial study · first six clips, testing rules and results](evidence/pitch60/README.md)** — 6/6 exact matches across four distinct sequences in one session. These are separate from the two exploratory checks below. The study is in progress.
+**[Explore the interactive dashboard](https://angry-tacoz.github.io/ai-audio-capability-lab/)** · [Comparison protocol](COMPARISON.md) · [Listening rules](evidence/pitch60/README.md)
+
+| Retrospective pilot | Exact orders | Correct positions |
+|---|---:|---:|
+| Native audio | 12/12 | 36/36 |
+| FFT frequency detector | 12/12 | 36/36 |
+| Spectrogram and waveform | 12/12 | 36/36 |
+
+All three methods tied on six distinct signals repeated over 12 trials. The same chat had prior exposure to the task. This pilot found no accuracy gain for direct listening. The two exploratory checks below are separate.
 
 ## How we got from a link to a listening test
 
@@ -52,6 +60,7 @@ Use a new folder for each attempt. Record the model ID shown by the client, date
 
 ~~~sh
 python replay.py
+python -m pip install -r requirements.txt
 python -m unittest -v
 ~~~
 
@@ -94,6 +103,6 @@ See [verification notes](evidence/segments.md) for what was tested and how this 
 
 ## Next experiment
 
-Preselect 60 trials balanced across the six pitch orders. Keep the key with a separate operator. Compare direct audio with a deterministic frequency detector on the same inputs. Report exact matches, position errors, unavailable inputs and malformed responses separately. Repeat across model versions only when the client exposes comparable audio inputs.
+The remaining 48 trials will be reported separately from the retrospective pilot. See the [comparison design and musical preference follow-up](COMPARISON.md).
 
 I directed the investigation, selected the listening examples and requested the verification and automation. Codex assisted with implementation, measurements and test execution.

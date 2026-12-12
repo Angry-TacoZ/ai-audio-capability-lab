@@ -1,4 +1,6 @@
-# Relative pitch study · 6 of 60 complete
+# Relative pitch study · 12 of 60 complete
+
+[Batch 02](batch-02/README.md) · [Compare methods](../../COMPARISON.md)
 
 **December 12, 2026 · Batch 01** · [Lab overview](../../README.md) · [Frozen settings](batch-01/protocol.json) · [Raw results](batch-01/results.json)
 

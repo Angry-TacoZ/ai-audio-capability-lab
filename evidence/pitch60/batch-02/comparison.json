@@ -1,0 +1,278 @@
+{
+  "python": "3.14.3",
+  "numpy": "2.4.2",
+  "pillow": "12.1.1",
+  "platform": "Windows",
+  "rows": [
+    {
+      "trial": 11,
+      "render_ms": 28.206199989654124,
+      "image_order": 1,
+      "sha256": "a05770c3e857597e7b528f23c57bab2335900667f4fd693ba7178133eddf0091",
+      "visual": {
+        "expected": [
+          "middle",
+          "high",
+          "low"
+        ],
+        "prediction": [
+          "middle",
+          "high",
+          "low"
+        ],
+        "positions_correct": 3,
+        "exact": true,
+        "status": "valid",
+        "seconds": 3.8558778762817383
+      },
+      "dsp": {
+        "expected": [
+          "middle",
+          "high",
+          "low"
+        ],
+        "prediction": [
+          "middle",
+          "high",
+          "low"
+        ],
+        "positions_correct": 3,
+        "exact": true,
+        "status": "valid",
+        "peaks": [
+          600.0,
+          1200.0,
+          300.0
+        ],
+        "error": null,
+        "ms": 2.3849,
+        "cpu_ms": 0.0
+      }
+    },
+    {
+      "trial": 12,
+      "render_ms": 12.109700008295476,
+      "image_order": 2,
+      "sha256": "4eab123054c6843cd15aba54773dc47768690925aab795d3a1428bf48f53458f",
+      "visual": {
+        "expected": [
+          "middle",
+          "low",
+          "high"
+        ],
+        "prediction": [
+          "middle",
+          "low",
+          "high"
+        ],
+        "positions_correct": 3,
+        "exact": true,
+        "status": "valid",
+        "seconds": 2.6959242820739746
+      },
+      "dsp": {
+        "expected": [
+          "middle",
+          "low",
+          "high"
+        ],
+        "prediction": [
+          "middle",
+          "low",
+          "high"
+        ],
+        "positions_correct": 3,
+        "exact": true,
+        "status": "valid",
+        "peaks": [
+          600.0,
+          300.0,
+          1200.0
+        ],
+        "error": null,
+        "ms": 0.387,
+        "cpu_ms": 0.0
+      }
+    },
+    {
+      "trial": 9,
+      "render_ms": 11.877599987201393,
+      "image_order": 3,
+      "sha256": "a05770c3e857597e7b528f23c57bab2335900667f4fd693ba7178133eddf0091",
+      "visual": {
+        "expected": [
+          "middle",
+          "high",
+          "low"
+        ],
+        "prediction": [
+          "middle",
+          "high",
+          "low"
+        ],
+        "positions_correct": 3,
+        "exact": true,
+        "status": "valid",
+        "seconds": 2.497152328491211
+      },
+      "dsp": {
+        "expected": [
+          "middle",
+          "high",
+          "low"
+        ],
+        "prediction": [
+          "middle",
+          "high",
+          "low"
+        ],
+        "positions_correct": 3,
+        "exact": true,
+        "status": "valid",
+        "peaks": [
+          600.0,
+          1200.0,
+          300.0
+        ],
+        "error": null,
+        "ms": 0.3305,
+        "cpu_ms": 0.0
+      }
+    },
+    {
+      "trial": 7,
+      "render_ms": 11.860399972647429,
+      "image_order": 4,
+      "sha256": "a05770c3e857597e7b528f23c57bab2335900667f4fd693ba7178133eddf0091",
+      "visual": {
+        "expected": [
+          "middle",
+          "high",
+          "low"
+        ],
+        "prediction": [
+          "middle",
+          "high",
+          "low"
+        ],
+        "positions_correct": 3,
+        "exact": true,
+        "status": "valid",
+        "seconds": 2.6007421016693115
+      },
+      "dsp": {
+        "expected": [
+          "middle",
+          "high",
+          "low"
+        ],
+        "prediction": [
+          "middle",
+          "high",
+          "low"
+        ],
+        "positions_correct": 3,
+        "exact": true,
+        "status": "valid",
+        "peaks": [
+          600.0,
+          1200.0,
+          300.0
+        ],
+        "error": null,
+        "ms": 0.3084,
+        "cpu_ms": 15.625
+      }
+    },
+    {
+      "trial": 10,
+      "render_ms": 12.600500020198524,
+      "image_order": 5,
+      "sha256": "b911058e149d6e2ae2c6877817e704328ce30be7508c658fa234358347f3db50",
+      "visual": {
+        "expected": [
+          "high",
+          "low",
+          "middle"
+        ],
+        "prediction": [
+          "high",
+          "low",
+          "middle"
+        ],
+        "positions_correct": 3,
+        "exact": true,
+        "status": "valid",
+        "seconds": 2.7922558784484863
+      },
+      "dsp": {
+        "expected": [
+          "high",
+          "low",
+          "middle"
+        ],
+        "prediction": [
+          "high",
+          "low",
+          "middle"
+        ],
+        "positions_correct": 3,
+        "exact": true,
+        "status": "valid",
+        "peaks": [
+          1200.0,
+          300.0,
+          600.0
+        ],
+        "error": null,
+        "ms": 0.29,
+        "cpu_ms": 0.0
+      }
+    },
+    {
+      "trial": 8,
+      "render_ms": 13.117800001055002,
+      "image_order": 6,
+      "sha256": "cf23e5717792f7f1adeba318120bc934625200ad0e48465cd91c9c93e9c12438",
+      "visual": {
+        "expected": [
+          "low",
+          "high",
+          "middle"
+        ],
+        "prediction": [
+          "low",
+          "high",
+          "middle"
+        ],
+        "positions_correct": 3,
+        "exact": true,
+        "status": "valid",
+        "seconds": 3.973017692565918
+      },
+      "dsp": {
+        "expected": [
+          "low",
+          "high",
+          "middle"
+        ],
+        "prediction": [
+          "low",
+          "high",
+          "middle"
+        ],
+        "positions_correct": 3,
+        "exact": true,
+        "status": "valid",
+        "peaks": [
+          300.0,
+          1200.0,
+          600.0
+        ],
+        "error": null,
+        "ms": 0.2844,
+        "cpu_ms": 0.0
+      }
+    }
+  ]
+}
