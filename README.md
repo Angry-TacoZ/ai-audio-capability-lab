@@ -8,6 +8,8 @@ I wanted to find new music by figuring out what grabs me in the first five secon
 
 **[Try the 20-second pipeline](#try-the-20-second-pipeline)** · [Adapt my daily capability monitor](templates/capability-monitor.md)
 
+**[60-trial study · first six clips, testing rules and results](evidence/pitch60/README.md)** — 6/6 exact matches across four distinct sequences in one session. These are separate from the two exploratory checks below. The study is in progress.
+
 ## How we got from a link to a listening test
 
 | What we tried | What happened | What I asked us to try next |

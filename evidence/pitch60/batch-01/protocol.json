@@ -1,0 +1,14 @@
+{
+  "revision": "7bf9055",
+  "created": "2026-12-12T20:32:09.388986+00:00",
+  "count": 60,
+  "per_order": 10,
+  "primary": "exact order",
+  "secondary": "positions correct",
+  "comparison": "rising zero crossing counts per tone, after predictions",
+  "prompt": "Label the three pitches in playback order using low, middle and high once each. If unavailable report unavailable.",
+  "delivery": "one WAV per turn, no feedback, same chat per batch",
+  "session1": "existing Codex chat, previous examples visible, runtime model and effort unverified, key withheld by procedure only",
+  "latency": "wall seconds from file dispatch to prediction write, includes tool overhead",
+  "usage": "plan usage unavailable"
+}
