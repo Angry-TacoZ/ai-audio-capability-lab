@@ -4,9 +4,10 @@ from pathlib import Path
 from compare import ROOT, load, read_clip, detect, judge, plot
 
 
-def collect():
+def collect(close=False):
     data = []
-    for file in sorted(ROOT.glob("batch-*/comparison.json")):
+    files = [ROOT.parent / "level2/comparison.json"] if close else sorted(ROOT.glob("batch-*/comparison.json"))
+    for file in files:
         folder = file.parent
         rows = load(file)["rows"]
         native = load(folder / "results.json")
@@ -22,20 +23,24 @@ def collect():
             for r in (a, b["visual"], b["dsp"]):
                 for k, v in judge(a["expected"], r["prediction"]).items():
                     assert r.get(k, "valid") == v
-            data.append(dict(**b, audio=a))
+            data.append(dict(**b, audio=a, level=2 if close else 1))
     return data
 
 
 if __name__ == "__main__":
-    data = collect()
+    data = collect() + collect(True)
     out = Path("docs")
     out.mkdir(exist_ok=True)
     for row in data:
         n = row["trial"]
-        path = ROOT / f"batch-{(n-1)//6+1:02}" / f"{n:02}.wav"
-        plot(read_clip(path, row["sha256"]), out / f"{n}.png")
+        folder = ROOT.parent / "level2" if row["level"] == 2 else ROOT / f"batch-{(n-1)//6+1:02}"
+        path = folder / f"{n:02}.wav"
+        row["image"] = ("close-" if row["level"] == 2 else "") + f"{n}.png"
+        plot(read_clip(path, row["sha256"]), out / row["image"])
         row["wav"] = base64.b64encode(path.read_bytes()).decode()
     page = Path("templates/dashboard.html").read_text(encoding="utf-8-sig")
     (out / "index.html").write_text(page.replace("/*DATA*/", json.dumps(data).replace("<", r"\u003c")), encoding="utf8", newline="\n")
-    for k in ("audio", "dsp", "visual"):
-        print(k, sum(r[k]["exact"] for r in data), "of", len(data))
+    for level in (1, 2):
+        for k in ("audio", "dsp", "visual"):
+            results = [r[k] for r in data if r["level"] == level]
+            print(level, k, sum(r["exact"] for r in results), "of", len(results))

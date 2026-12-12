@@ -69,10 +69,11 @@ h2{font-size:25px}section{margin:26px 0}
 #bars small{display:block}.valid{grid-column:1/-1;font-size:12px;color:#575951}
 .valid:after{content:' valid responses'}
 }
+[aria-current]{font-weight:bold;border-bottom:3px solid #ef5222}
 </style>
 <header><div class="brand"><svg width="35" height="28" viewBox="0 0 35 28" aria-hidden="true"><path stroke="#ef5222" stroke-width="4" d="M3 10v8M10 4v20M17 0v28M24 6v16M31 10v8"/></svg>James Lane / Audio Lab</div>
 <nav><a href="https://github.com/Angry-TacoZ/ai-audio-capability-lab/blob/main/COMPARISON.md">Protocol ↗</a><a href="https://github.com/Angry-TacoZ/ai-audio-capability-lab">GitHub ↗</a></nav></header>
-<main><div class="row intro"><div><h1>Relative pitch</h1><p>Can a model rank three tones by ear as accurately as it can by reading a spectrogram? A frequency detector provides the baseline.</p></div>
+<main><nav style="margin-top:22px"><a href="#level1">Level 1 · Wide intervals</a><a href="#level2">Level 2 · Close pitches</a></nav><div class="row intro"><div><h1>Relative pitch</h1><p>Can a model rank three tones by ear as accurately as it can by reading a spectrogram? A frequency detector provides the baseline.</p></div>
 <div><div id="progress"></div><select aria-label="Batch" id="batch"><option value="0">All completed batches</option></select></div></div>
 <div id="deck">
 <div class="row"><div class="transport"><button id="play">▶ Play</button><span id="clock">0.00 / 1.50 s</span></div>
@@ -83,14 +84,29 @@ h2{font-size:25px}section{margin:26px 0}
 <section><div class="row"><h2>Method comparison</h2><select id="metric" aria-label="Score"><option value="exact">Entire sequence</option><option value="positions_correct">Individual tones</option></select></div>
 <div class="legend label"><span>Method</span><span>Trials</span><span>Correct</span><span>Valid</span><span>Mean time</span></div>
 <div id="bars" aria-live="polite"></div><p id="pairs"></p>
-<p class="note">Model times include tool overhead. FFT timing covers local file reading and computation. The first 12 trials reused six signals in the same chat, with earlier answers visible before the image test.</p></section>
+<p class="note">Orange marks misses. Paired wins use full sequences. Model times include tool overhead. FFT timing covers local file reading and computation. Both pilots used the same chat. Level 1 was retrospective. Level 2 used shuffled images after listening, with no scores until all predictions were saved.</p></section>
 <section><div class="row"><h2>Trial log</h2><button id="download">Download JSON ↓</button></div>
 <div style="overflow:auto"><table><thead><tr><th>Trial</th><th>Key</th><th>Audio</th><th>FFT</th><th>Image</th></tr></thead><tbody></tbody></table></div></section>
-<footer><b>What the pilot tells us</b><p>All three methods tied on clean tones in trials 1–12. This study leaves two questions open. How well does each method handle real music? And how would earlier models perform?</p></footer></main>
+<footer><b>What the pilot tells us</b><p>The wide intervals hid differences that appeared at 20 Hz spacing. One pass through six orders cannot establish a threshold or predict performance on music. No earlier model was tested.</p></footer></main>
 <script>
-const data=/*DATA*/, $=s=>document.querySelector(s), keys=['audio','dsp','visual'], names=['Native audio','FFT detector','Image only']
-let rows
-for(let i=1;i<=data.length/6;i++) $('#batch').add(new Option('Batch '+i,i))
+const studies=/*DATA*/, $=s=>document.querySelector(s), keys=['audio','dsp','visual'], names=['Native audio','FFT detector','Image only']
+let rows,data,close
+function switchLevel(){
+ close=location.hash==='#level2'
+ data=studies.filter(r=>r.level===(close?2:1))
+ document.querySelectorAll('main nav a').forEach((a,i)=>{
+  if(i===Number(close))a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ })
+ $('h1').textContent=close?'Close pitches':'Relative pitch'
+ $('.intro p').textContent=close?'Only 20 Hz separates adjacent tones. Direct listening ranked one sequence correctly. Both comparison methods ranked all six.':'All three methods tied on clean tones. We paused after seeing 12 results to try closer pitches, preserving the remaining 48 trials.'
+ $('header nav a').href='https://github.com/Angry-TacoZ/ai-audio-capability-lab/blob/main/'+(close?'evidence/level2/README.md':'COMPARISON.md')
+ $('#batch').hidden=close
+ $('#batch').replaceChildren(new Option('All completed batches',0))
+ $('#metric').value='exact'
+ for(let i=1;i<=data.length/6;i++) $('#batch').add(new Option('Batch '+i,i))
+ render()
+}
 const audio=$('audio'), clip=$('#clip')
 let frame
 function tick(){
@@ -113,7 +129,7 @@ function inspect(){
  audio.pause()
  const r=rows[$('#clip').selectedIndex]
  $('audio').src='data:audio/wav;base64,'+r.wav
- $('img').src=r.trial+'.png'
+ $('img').src=r.image
  const view=new DataView(Uint8Array.from(atob(r.wav),c=>c.charCodeAt(0)).buffer)
  $('#signal').innerHTML=r.dsp.peaks.map((hz,i)=>{
   const pts=Array.from({length:240},(_,j)=>j+','+view.getInt16(44+2*(12000*i+j),true)/200).join(' ')
@@ -126,11 +142,11 @@ function render(event){
  const b=+$('#batch').value,m=$('#metric').value
  rows=data.filter(r=>!b||Math.ceil(r.trial/6)===b)
  const n=rows.length,total=n*(m==='exact'?1:3)
- $('#progress').textContent=data.length+' / 60 paused   ·   '+new Set(rows.map(r=>r.sha256)).size+' distinct signals'
+ $('#progress').textContent=(close?'6 / 6 complete · ':'Paused at 12 / 60 · ')+new Set(rows.map(r=>r.sha256)).size+' distinct signals'
  $('#bars').innerHTML=keys.map((k,i)=>{
  const a=rows.map(r=>r[k]),hits=a.reduce((s,r)=>s+Number(r[m]),0)
  const avg=a.reduce((s,r)=>s+(r.ms??r.seconds),0)/n
- const ticks=a.map(r=>'<i class="'+(r.exact?'':'miss')+'"></i>').join('')
+ const ticks=a.flatMap(r=>m==='exact'?[r]:r.prediction.map((v,j)=>({exact:v===r.expected[j]}))).map(r=>'<i class="'+(r.exact?'':'miss')+'"></i>').join('')
  return '<article><b>'+names[i]+'</b><div class="track" aria-hidden="true">'+ticks+'</div><span>'+hits+' / '+total+' <small>'+Number((100*hits/total).toFixed(1))+'%</small></span><span class="valid">'+a.filter(r=>!r.status||r.status==='valid').length+'/'+n+'</span><span>'+avg.toFixed(2)+(i===1?' ms':' s')+'</span></article>'
  }).join('')
  $('#pairs').textContent=keys.slice(1).map((k,i)=>{
@@ -156,7 +172,8 @@ $('#clip').onchange=inspect
 $('#download').onclick=()=>{
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([JSON.stringify(rows.map(({wav,...r})=>r),null,2)],{type:'application/json'}))
- a.download='pitch-results.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ a.download='pitch-level-'+data[0].level+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
-render()
+window.onhashchange=switchLevel
+switchLevel()
 </script></html>

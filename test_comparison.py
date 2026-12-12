@@ -18,3 +18,20 @@ class Comparison(unittest.TestCase):
         self.assertEqual(judge(key, ["low"] * 3)["status"], "invalid")
         self.assertEqual(judge(key, ["unavailable"])["positions_correct"], 0)
         self.assertEqual(judge(key, key[::-1])["positions_correct"], 1)
+
+    def test_close_pitches(self):
+        import itertools
+        rows = collect(True)
+        hz = {"low": 580, "middle": 600, "high": 620}
+        self.assertEqual({tuple(r["audio"]["expected"]) for r in rows},
+                         set(itertools.permutations(hz)))
+        for r in rows:
+            path = ROOT.parent / "level2" / f"{r['trial']:02}.wav"
+            samples = read_clip(path, r["sha256"])
+            for block, label in zip(samples, r["audio"]["expected"]):
+                rises = np.count_nonzero((block[:9599] <= 0) & (block[1:9600] > 0))
+                self.assertEqual(rises / 0.4, hz[label])
+                self.assertFalse(block[9600:].any())
+        for name, exact, positions in [("audio", 1, 6), ("visual", 6, 18), ("dsp", 6, 18)]:
+            self.assertEqual(sum(r[name]["exact"] for r in rows), exact)
+            self.assertEqual(sum(r[name]["positions_correct"] for r in rows), positions)

@@ -10,7 +10,9 @@ I wanted to find new music by figuring out what grabs me in the first five secon
 
 **[Explore the interactive dashboard](https://angry-tacoz.github.io/ai-audio-capability-lab/)** · [Comparison protocol](COMPARISON.md) · [Listening rules](evidence/pitch60/README.md)
 
-| Retrospective pilot | Exact orders | Correct positions |
+**[Level 2 · 20 Hz spacing](https://angry-tacoz.github.io/ai-audio-capability-lab/#level2)** · Direct listening matched 1/6 orders. FFT and image reading each matched 6/6. [Rules and limitations](evidence/level2/README.md)
+
+| Level 1 · paused | Exact orders | Correct positions |
 |---|---:|---:|
 | Native audio | 12/12 | 36/36 |
 | FFT frequency detector | 12/12 | 36/36 |
@@ -101,7 +103,7 @@ The time limit is wall time (up to 600 seconds). Some devices stop delivering sa
 
 See [verification notes](evidence/segments.md) for what was tested and how this differs from the original session.
 
-## Next experiment
+## Why we paused Level 1
 
 Paused on December 12, 2026 after seeing 12/60 results. All three methods ranked all six distinct signals correctly. This apparent ceiling motivated a post-hoc stop to prioritize closer pitches. The original schedule and 48 unused trials remain private for possible reliability testing. No claim of perfect reliability follows. See [Level 2](evidence/level2/README.md). See the [comparison design and musical preference follow-up](COMPARISON.md).
 
