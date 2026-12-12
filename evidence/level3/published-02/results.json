@@ -1,0 +1,494 @@
+[
+  {
+    "trial": 1,
+    "image_order": 1,
+    "measured_db": 10.000005960548627,
+    "order": [
+      "low",
+      "middle",
+      "high"
+    ],
+    "seed": 12000345529392433014,
+    "gain": 15167.827843752482,
+    "wav": "c1f840d1ee6b2ea63c2bf8abb3500c1efc5fc53d896a89609ca384eedacce071",
+    "png": "5e37933ca8dff3a65b8fd0836f66da3a8f809a832574afbe9c863043622fb190",
+    "audio": {
+      "raw": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "dispatch": 1797113059.4566417,
+      "utc": 1797113062.7886171,
+      "seconds": 3.3319754600524902,
+      "expected": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "prediction": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "dispatch": 1797113080.8891253,
+      "utc": 1797113083.9355087,
+      "seconds": 3.0463833808898926,
+      "expected": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "prediction": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "prediction": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.0022108000703155994,
+      "peaks": [
+        300.0,
+        600.0,
+        1200.0
+      ],
+      "error": null
+    }
+  },
+  {
+    "trial": 2,
+    "image_order": 4,
+    "measured_db": 9.99999960414893,
+    "order": [
+      "high",
+      "low",
+      "middle"
+    ],
+    "seed": 8243120962401587857,
+    "gain": 15287.910352533167,
+    "wav": "1545a89d34cc08a67d43601eb3bd65a9a9ce08f913a26a53258e0e6123d5b5ae",
+    "png": "190ab72b1ff5409a9f59d72e9f84e4c57b8bd185530eec5336b3b4cfa6cdc880",
+    "audio": {
+      "raw": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "dispatch": 1797113063.1608078,
+      "utc": 1797113066.6404483,
+      "seconds": 3.479640483856201,
+      "expected": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "prediction": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "dispatch": 1797113090.311442,
+      "utc": 1797113093.127414,
+      "seconds": 2.815972089767456,
+      "expected": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "prediction": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "prediction": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.00031919998582452536,
+      "peaks": [
+        1200.0,
+        300.0,
+        600.0
+      ],
+      "error": null
+    }
+  },
+  {
+    "trial": 3,
+    "image_order": 6,
+    "measured_db": 10.000002256224402,
+    "order": [
+      "middle",
+      "high",
+      "low"
+    ],
+    "seed": 18423805867027380954,
+    "gain": 14756.62224895034,
+    "wav": "37a9411af49aa4b61170aea83a4576acee1f9a0a9e990fbb5de208edaca91f33",
+    "png": "08ce55684e475add61c227086fc9cafe9566a59336b0a5aa29e893ad7000c459",
+    "audio": {
+      "raw": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "dispatch": 1797113067.0041568,
+      "utc": 1797113070.1153712,
+      "seconds": 3.1112143993377686,
+      "expected": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "prediction": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "dispatch": 1797113096.5665803,
+      "utc": 1797113099.3655457,
+      "seconds": 2.7989654541015625,
+      "expected": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "prediction": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "prediction": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.0002500000409781933,
+      "peaks": [
+        600.0,
+        1200.0,
+        300.0
+      ],
+      "error": null
+    }
+  },
+  {
+    "trial": 4,
+    "image_order": 3,
+    "measured_db": 9.999999068161637,
+    "order": [
+      "low",
+      "high",
+      "middle"
+    ],
+    "seed": 14304047957349576565,
+    "gain": 14523.003719586073,
+    "wav": "dcf0c4976908beca2243e0f1e4b3c0a16760cf2f9129c8f57842ec01b349acae",
+    "png": "f72fd71be58874b2ac1d255bc1e467a42dba8090d58a7495bfa2fa554681d06a",
+    "audio": {
+      "raw": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "dispatch": 1797113070.4769125,
+      "utc": 1797113073.5880497,
+      "seconds": 3.1111371517181396,
+      "expected": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "prediction": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "dispatch": 1797113087.1297314,
+      "utc": 1797113089.9431787,
+      "seconds": 2.8134472370147705,
+      "expected": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "prediction": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "prediction": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.00042129994835704565,
+      "peaks": [
+        300.0,
+        1200.0,
+        600.0
+      ],
+      "error": null
+    }
+  },
+  {
+    "trial": 5,
+    "image_order": 5,
+    "measured_db": 9.999998802669412,
+    "order": [
+      "high",
+      "middle",
+      "low"
+    ],
+    "seed": 17662664614326374720,
+    "gain": 15209.33857057686,
+    "wav": "43b8acb4b288a342b80d93bbc7813821ea098e9c050352fbe31afe42b60e69a1",
+    "png": "204f04bbdf55f39ecd34eee1d30ea44ac1672cddb6ad9ac23468153988fb9f30",
+    "audio": {
+      "raw": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "dispatch": 1797113073.974645,
+      "utc": 1797113077.075662,
+      "seconds": 3.1010169982910156,
+      "expected": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "prediction": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "dispatch": 1797113093.4980528,
+      "utc": 1797113096.184888,
+      "seconds": 2.6868350505828857,
+      "expected": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "prediction": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "prediction": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.0002812000457197428,
+      "peaks": [
+        1200.0,
+        600.0,
+        300.0
+      ],
+      "error": null
+    }
+  },
+  {
+    "trial": 6,
+    "image_order": 2,
+    "measured_db": 9.999997946866507,
+    "order": [
+      "middle",
+      "low",
+      "high"
+    ],
+    "seed": 9173419666281722994,
+    "gain": 15469.44711394595,
+    "wav": "faaddc243f6abe8d1c26f2a3d1fc7013901f982d21a9697853ab4ef3633f7549",
+    "png": "b842cd5f8568d160ec85d3bc0c89b5800c664efd886e79a841c34e129080f217",
+    "audio": {
+      "raw": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "dispatch": 1797113077.4424546,
+      "utc": 1797113080.500593,
+      "seconds": 3.058138370513916,
+      "expected": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "prediction": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "dispatch": 1797113084.3082578,
+      "utc": 1797113086.7498558,
+      "seconds": 2.4415979385375977,
+      "expected": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "prediction": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "prediction": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.00023880007211118937,
+      "peaks": [
+        600.0,
+        300.0,
+        1200.0
+      ],
+      "error": null
+    }
+  }
+]

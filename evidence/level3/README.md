@@ -1,6 +1,24 @@
-# Level 3 · White noise · Batch 1 of 5
+# Level 3 · White noise · 2 of 5 batches published
 
-[Play the six trials](https://angry-tacoz.github.io/ai-audio-capability-lab/#level3) · [Trial data](published-01/results.json) · [Frozen plan](../../STUDY_PLAN.md) · [Runbook](../../RUNBOOK.md)
+[Play all 12 trials](https://angry-tacoz.github.io/ai-audio-capability-lab/#level3) · [Batch 2 data](published-02/results.json) · [Batch 1 data](published-01/results.json) · [Frozen plan](../../STUDY_PLAN.md) · [Runbook](../../RUNBOOK.md)
+
+## Batch 2 · +10 dB
+
+All three methods tied on every trial. The largest absolute SNR error was under 0.000006 dB. Across both batches each method scored 12/12 sequences and 36/36 positions. Performance at 0, −10 and −20 dB is still unknown.
+
+| Metric | Native audio | Visual | FFT baseline |
+|---|---:|---:|---:|
+| Exact sequences | 6/6 | 6/6 | 6/6 |
+| Exact accuracy | 100% | 100% | 100% |
+| Correct positions | 18/18 | 18/18 | 18/18 |
+| Invalid | 0 | 0 | 0 |
+| Unavailable | 0 | 0 | 0 |
+
+The first preflight stopped before dispatch because the worktree was changing. Collection began in the same chat once the checkout was clean. All twelve responses were locked before scoring. No replays were reported. Exact model settings were unknown.
+
+Collection revision a146d1d04a754b4cc95804a7f30fe57f14c86e8e used the same Python, NumPy and Pillow versions as Batch 1. Results SHA-256 `2d5d2eace32ec3a43bdaff2174851b0b05810c9cb991d4dcea5be4544026504c`. The replay instructions below cover both batches.
+
+## Batch 1 · +20 dB
 
 At +20 dB, signal power during the tones was 100 times the noise power. The largest measured deviation from the target was 0.000013 dB. All six comparisons tied across all three methods. This single condition cannot establish robustness at higher noise levels.
 
