@@ -33,7 +33,7 @@ def collect(close=False, batch=1):
 
 if __name__ == "__main__":
     data = collect()
-    for batch in range(1, 4):
+    for batch in range(1, 5):
         data.extend(collect(True, batch))
     out = Path("docs")
     out.mkdir(exist_ok=True)

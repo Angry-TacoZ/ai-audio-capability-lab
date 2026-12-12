@@ -99,11 +99,11 @@ function switchLevel(){
   else a.removeAttribute('aria-current')
  })
  $('h1').textContent=close?'Close pitches':'Relative pitch'
- $('.intro p').textContent=close?'Adjacent tones differ by 20 Hz. Batches 1 and 2 repeat the same six signals. Batch 3 shifts every tone down 100 Hz.':'All three methods tied on clean tones. We paused after seeing 12 results to try closer pitches, preserving the remaining 48 trials.'
- $('header nav a').href='https://github.com/Angry-TacoZ/ai-audio-capability-lab/blob/main/'+(close?'evidence/level2/README.md':'COMPARISON.md')
+ $('.intro p').textContent=close?'Adjacent tones differ by 20 Hz. Batches 1 and 2 repeat the same six signals. Batch 3 centers on 500 Hz and Batch 4 on 800 Hz. Only the 600 Hz set was repeated.':'All three methods tied on clean tones. We paused after seeing 12 results to try closer pitches, preserving the remaining 48 trials.'
+ $('header nav a').href='https://github.com/Angry-TacoZ/ai-audio-capability-lab/blob/main/'+(close?'evidence/level2-batch-04/README.md':'COMPARISON.md')
  $('#batch').replaceChildren(new Option('All completed batches',0))
  $('#metric').value='exact'
- for(let i=1;i<=data.length/6;i++) $('#batch').add(new Option('Batch '+i+(close?(i===3?' · 480–520 Hz':' · 580–620 Hz'):''),i))
+ for(let i=1;i<=data.length/6;i++) $('#batch').add(new Option('Batch '+i+(close?(i===4?' · 780–820 Hz':i===3?' · 480–520 Hz':' · 580–620 Hz'):''),i))
  render()
 }
 const audio=$('audio'), clip=$('#clip')

@@ -1,0 +1,169 @@
+{
+  "key_sha256": "8559041138203b3604a62372bfbb8b5dd3d90bb7cfb8ee6001fbc4a333d370c0",
+  "locks": [
+    {
+      "route": "audio",
+      "trial": 1,
+      "start": 1797111442.5656507,
+      "raw": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "seconds": 3.4991447925567627
+    },
+    {
+      "route": "audio",
+      "trial": 2,
+      "start": 1797111446.0688624,
+      "raw": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "seconds": 3.075786828994751
+    },
+    {
+      "route": "audio",
+      "trial": 3,
+      "start": 1797111449.1488795,
+      "raw": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "seconds": 3.5225701332092285
+    },
+    {
+      "route": "audio",
+      "trial": 4,
+      "start": 1797111452.6752796,
+      "raw": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "seconds": 3.3530960083007812
+    },
+    {
+      "route": "audio",
+      "trial": 5,
+      "start": 1797111456.032297,
+      "raw": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "seconds": 3.3503260612487793
+    },
+    {
+      "route": "audio",
+      "trial": 6,
+      "start": 1797111459.3868415,
+      "raw": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "seconds": 3.294823408126831
+    },
+    {
+      "route": "visual",
+      "trial": 2,
+      "start": 1797111463.0650158,
+      "raw": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "seconds": 2.844129800796509
+    },
+    {
+      "route": "visual",
+      "trial": 3,
+      "start": 1797111465.9129472,
+      "raw": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "seconds": 2.8830044269561768
+    },
+    {
+      "route": "visual",
+      "trial": 4,
+      "start": 1797111468.8011067,
+      "raw": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "seconds": 2.4610936641693115
+    },
+    {
+      "route": "visual",
+      "trial": 5,
+      "start": 1797111471.2665727,
+      "raw": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "seconds": 2.9525034427642822
+    },
+    {
+      "route": "visual",
+      "trial": 1,
+      "start": 1797111474.2229438,
+      "raw": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "seconds": 2.7861275672912598
+    },
+    {
+      "route": "visual",
+      "trial": 6,
+      "start": 1797111477.0128007,
+      "raw": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "seconds": 4.070257663726807
+    }
+  ],
+  "crossings_hz": [
+    [
+      780.0,
+      820.0,
+      800.0
+    ],
+    [
+      800.0,
+      780.0,
+      820.0
+    ],
+    [
+      800.0,
+      820.0,
+      780.0
+    ],
+    [
+      820.0,
+      780.0,
+      800.0
+    ],
+    [
+      780.0,
+      800.0,
+      820.0
+    ],
+    [
+      820.0,
+      800.0,
+      780.0
+    ]
+  ]
+}

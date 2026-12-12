@@ -28,7 +28,7 @@ def init():
 
 def score_all():
     for i in range(6):
-        load(Path("runs/visual-level2") / f"{i}.json")
+        load(Path("runs") / ("visual-" + folder.name) / f"{i}.json")
     answers = [load(work / f"{i}.json") for i in range(6)]
     rows = load(work / "key.json")
     for row, a in zip(rows, answers):

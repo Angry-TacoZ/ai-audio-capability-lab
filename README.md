@@ -10,7 +10,7 @@ I wanted to find new music by figuring out what grabs me in the first five secon
 
 **[Explore the interactive dashboard](https://angry-tacoz.github.io/ai-audio-capability-lab/)** · [Comparison protocol](COMPARISON.md) · [Listening rules](evidence/pitch60/README.md)
 
-**[Level 2 · 20 Hz spacing](https://angry-tacoz.github.io/ai-audio-capability-lab/#level2)** · Direct listening matched 1/6 orders. FFT and image reading each matched 6/6. [Rules and limitations](evidence/level2/README.md)
+**[Level 2 · 20 Hz spacing](https://angry-tacoz.github.io/ai-audio-capability-lab/#level2)** · Across four batches, listening matched 2/24 orders, visual reading 21/24 and FFT 24/24. [Results and limitations](evidence/level2-batch-04/README.md)
 
 | Level 1 · paused | Exact orders | Correct positions |
 |---|---:|---:|
