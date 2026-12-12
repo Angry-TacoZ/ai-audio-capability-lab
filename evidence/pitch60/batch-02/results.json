@@ -1,0 +1,122 @@
+[
+  {
+    "trial": 7,
+    "prediction": [
+      "middle",
+      "high",
+      "low"
+    ],
+    "utc": "2026-12-12T20:40:54.029245+00:00",
+    "seconds": 3.03,
+    "batch": 2,
+    "dispatch_utc": "2026-12-12T20:40:50.994981+00:00",
+    "sha256": "a05770c3e857597e7b528f23c57bab2335900667f4fd693ba7178133eddf0091",
+    "expected": [
+      "middle",
+      "high",
+      "low"
+    ],
+    "positions_correct": 3,
+    "exact": true
+  },
+  {
+    "trial": 8,
+    "prediction": [
+      "low",
+      "high",
+      "middle"
+    ],
+    "utc": "2026-12-12T20:40:57.477093+00:00",
+    "seconds": 3.44,
+    "batch": 2,
+    "dispatch_utc": "2026-12-12T20:40:54.036279+00:00",
+    "sha256": "cf23e5717792f7f1adeba318120bc934625200ad0e48465cd91c9c93e9c12438",
+    "expected": [
+      "low",
+      "high",
+      "middle"
+    ],
+    "positions_correct": 3,
+    "exact": true
+  },
+  {
+    "trial": 9,
+    "prediction": [
+      "middle",
+      "high",
+      "low"
+    ],
+    "utc": "2026-12-12T20:41:00.495748+00:00",
+    "seconds": 3.01,
+    "batch": 2,
+    "dispatch_utc": "2026-12-12T20:40:57.485645+00:00",
+    "sha256": "a05770c3e857597e7b528f23c57bab2335900667f4fd693ba7178133eddf0091",
+    "expected": [
+      "middle",
+      "high",
+      "low"
+    ],
+    "positions_correct": 3,
+    "exact": true
+  },
+  {
+    "trial": 10,
+    "prediction": [
+      "high",
+      "low",
+      "middle"
+    ],
+    "utc": "2026-12-12T20:41:03.665862+00:00",
+    "seconds": 3.16,
+    "batch": 2,
+    "dispatch_utc": "2026-12-12T20:41:00.502851+00:00",
+    "sha256": "b911058e149d6e2ae2c6877817e704328ce30be7508c658fa234358347f3db50",
+    "expected": [
+      "high",
+      "low",
+      "middle"
+    ],
+    "positions_correct": 3,
+    "exact": true
+  },
+  {
+    "trial": 11,
+    "prediction": [
+      "middle",
+      "high",
+      "low"
+    ],
+    "utc": "2026-12-12T20:41:06.875093+00:00",
+    "seconds": 3.2,
+    "batch": 2,
+    "dispatch_utc": "2026-12-12T20:41:03.672534+00:00",
+    "sha256": "a05770c3e857597e7b528f23c57bab2335900667f4fd693ba7178133eddf0091",
+    "expected": [
+      "middle",
+      "high",
+      "low"
+    ],
+    "positions_correct": 3,
+    "exact": true
+  },
+  {
+    "trial": 12,
+    "prediction": [
+      "middle",
+      "low",
+      "high"
+    ],
+    "utc": "2026-12-12T20:41:10.830511+00:00",
+    "seconds": 3.95,
+    "batch": 2,
+    "dispatch_utc": "2026-12-12T20:41:06.883503+00:00",
+    "sha256": "4eab123054c6843cd15aba54773dc47768690925aab795d3a1428bf48f53458f",
+    "expected": [
+      "middle",
+      "low",
+      "high"
+    ],
+    "positions_correct": 3,
+    "exact": true
+  }
+]

@@ -10,9 +10,15 @@ from lab import score
 
 class PublishedPitchEvidence(unittest.TestCase):
     def test_batch_01(self):
-        folder = Path("evidence/pitch60/batch-01")
+        self.check_batch("batch-01", 1)
+
+    def test_batch_02(self):
+        self.check_batch("batch-02", 7)
+
+    def check_batch(self, name, start):
+        folder = Path("evidence/pitch60") / name
         rows = json.loads((folder / "results.json").read_text())
-        self.assertEqual([r["trial"] for r in rows], list(range(1, 7)))
+        self.assertEqual([r["trial"] for r in rows], list(range(start, start + 6)))
         previous = ""
         for row in rows:
             with self.subTest(trial=row["trial"]):
