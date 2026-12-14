@@ -1,0 +1,494 @@
+[
+  {
+    "trial": 1,
+    "image_order": 5,
+    "measured_db": -2.495811789821807e-06,
+    "order": [
+      "high",
+      "middle",
+      "low"
+    ],
+    "seed": 4073471154193653181,
+    "gain": 8046.305306071208,
+    "wav": "16441115f97afabfb175574c7fdbcff9b0852e1510eab8e07a46f95c0c6de44c",
+    "png": "bd0da6af0d6e1dd7608673f2768c447f3954a8200fa2cd1394b5262ad5313549",
+    "audio": {
+      "raw": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "dispatch": 1797194843.5138826,
+      "utc": 1797194847.4748073,
+      "seconds": 3.9609246253967285,
+      "expected": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "prediction": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "dispatch": 1797194879.466887,
+      "utc": 1797194881.5325658,
+      "seconds": 2.065678834915161,
+      "expected": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "prediction": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "prediction": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.005050099920481443,
+      "peaks": [
+        1200.0,
+        600.0,
+        300.0
+      ],
+      "error": null
+    }
+  },
+  {
+    "trial": 2,
+    "image_order": 1,
+    "measured_db": 4.4979694740072675e-06,
+    "order": [
+      "low",
+      "high",
+      "middle"
+    ],
+    "seed": 6435692020677354479,
+    "gain": 7780.548441186746,
+    "wav": "624e039f9d9b89d2172e1ab2d3704752bc09360ec8aa02d8dd317463f2aa3329",
+    "png": "c38589048f78ac7e29529dbe459be0ab2b9798047cc0f184d31e9f143700e945",
+    "audio": {
+      "raw": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "dispatch": 1797194847.8672426,
+      "utc": 1797194851.643355,
+      "seconds": 3.7761123180389404,
+      "expected": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "prediction": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "dispatch": 1797194867.478581,
+      "utc": 1797194869.8852618,
+      "seconds": 2.4066808223724365,
+      "expected": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "prediction": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "prediction": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.00026759994216263294,
+      "peaks": [
+        300.0,
+        1200.0,
+        600.0
+      ],
+      "error": null
+    }
+  },
+  {
+    "trial": 3,
+    "image_order": 4,
+    "measured_db": -2.1781091601410366e-06,
+    "order": [
+      "low",
+      "middle",
+      "high"
+    ],
+    "seed": 8227783984910360640,
+    "gain": 7330.457680272751,
+    "wav": "d8ca124270cffbf9d1eb6966c34e940bb8813fe65f3102f5d483da13ec7f4cf9",
+    "png": "30f2a835fdd18ed82fd11fe83cbb7234afaf8e677b3a4f46e37bbfb0ffdc1028",
+    "audio": {
+      "raw": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "dispatch": 1797194852.0586894,
+      "utc": 1797194854.6163719,
+      "seconds": 2.557682514190674,
+      "expected": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "prediction": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "dispatch": 1797194876.3486965,
+      "utc": 1797194879.0697403,
+      "seconds": 2.721043825149536,
+      "expected": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "prediction": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "prediction": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.00039760000072419643,
+      "peaks": [
+        300.0,
+        600.0,
+        1200.0
+      ],
+      "error": null
+    }
+  },
+  {
+    "trial": 4,
+    "image_order": 3,
+    "measured_db": -1.9467154981608562e-06,
+    "order": [
+      "high",
+      "low",
+      "middle"
+    ],
+    "seed": 6805966191367129402,
+    "gain": 7348.307958800565,
+    "wav": "f029be37351dde367a091cd3a5bd1f9ee59c24072370ad4c21dc9953de75e404",
+    "png": "7b892215f7c87adfd4caf13d1759e9ff5e6f885390dd77f2bf39450d152bfd3d",
+    "audio": {
+      "raw": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "dispatch": 1797194855.0104942,
+      "utc": 1797194857.6233087,
+      "seconds": 2.612814426422119,
+      "expected": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "prediction": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "dispatch": 1797194872.6419346,
+      "utc": 1797194874.948992,
+      "seconds": 2.3070573806762695,
+      "expected": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "prediction": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "prediction": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.0002630001399666071,
+      "peaks": [
+        1200.0,
+        300.0,
+        600.0
+      ],
+      "error": null
+    }
+  },
+  {
+    "trial": 5,
+    "image_order": 6,
+    "measured_db": 1.3762183486280683e-06,
+    "order": [
+      "middle",
+      "low",
+      "high"
+    ],
+    "seed": 13333988638384106977,
+    "gain": 7517.177382329966,
+    "wav": "0c0941e3504c956d8b7a09fe43f22ad28e659791bbe6ffb2f2c6e967e7cd6744",
+    "png": "e143c74c4685447e81ccf58e147d2a95ef38a23091d84a65a93834629c90fc39",
+    "audio": {
+      "raw": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "dispatch": 1797194858.7263024,
+      "utc": 1797194862.8007174,
+      "seconds": 4.074414968490601,
+      "expected": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "prediction": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "dispatch": 1797194881.9242084,
+      "utc": 1797194884.7297194,
+      "seconds": 2.805510997772217,
+      "expected": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "prediction": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "prediction": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.0002637000288814306,
+      "peaks": [
+        600.0,
+        300.0,
+        1200.0
+      ],
+      "error": null
+    }
+  },
+  {
+    "trial": 6,
+    "image_order": 2,
+    "measured_db": 1.5355465072211857e-06,
+    "order": [
+      "middle",
+      "high",
+      "low"
+    ],
+    "seed": 18075681463600587416,
+    "gain": 7705.307951387401,
+    "wav": "2870a7e81b3cc6cce63b540876a86a0b4790643ea24592f8a700cc0cc7aa0f27",
+    "png": "0f05777d369d51a7738662bc0d9720f2e8368a58862cbc0d92c5cc3b127516f5",
+    "audio": {
+      "raw": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "dispatch": 1797194863.2013195,
+      "utc": 1797194867.0768914,
+      "seconds": 3.8755719661712646,
+      "expected": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "prediction": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "dispatch": 1797194870.2867017,
+      "utc": 1797194872.2430606,
+      "seconds": 1.9563589096069336,
+      "expected": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "prediction": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "prediction": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.00024690013378858566,
+      "peaks": [
+        600.0,
+        1200.0,
+        300.0
+      ],
+      "error": null
+    }
+  }
+]

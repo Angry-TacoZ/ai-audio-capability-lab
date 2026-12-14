@@ -74,7 +74,7 @@ if __name__ == "__main__":
             row["image"] = f"close-b{row['batch']}-{n}.png"
         plot(read_clip(path, row["sha256"]), out / row["image"])
         row["wav"] = base64.b64encode(path.read_bytes()).decode()
-    for batch, target_db in [(1, 20), (2, 10)]:
+    for batch, target_db in enumerate((20, 10, 0, -10, -20), 1):
         data.extend(noise_trials(out, batch, target_db))
     page = Path("templates/dashboard.html").read_text(encoding="utf-8-sig")
     (out / "index.html").write_text(page.replace("/*DATA*/", json.dumps(data).replace("<", r"\u003c")), encoding="utf8", newline="\n")

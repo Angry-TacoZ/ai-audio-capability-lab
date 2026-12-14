@@ -1,10 +1,31 @@
-# Level 3 · White noise · 2 of 5 batches published
+# Level 3 · White noise
 
-[Play all 12 trials](https://angry-tacoz.github.io/ai-audio-capability-lab/#level3) · [Batch 2 data](published-02/results.json) · [Batch 1 data](published-01/results.json) · [Frozen plan](../../STUDY_PLAN.md) · [Runbook](../../RUNBOOK.md)
+Completed, December 13, 2026. All 30 scheduled WAVs were evaluated. Each cell gives exact sequences and individual positions.
+
+| SNR | Native audio | Spectrogram | Peak FFT |
+|---|---|---|---|
+| +20 dB | 6/6 · 18/18 | 6/6 · 18/18 | 6/6 · 18/18 |
+| +10 dB | 6/6 · 18/18 | 6/6 · 18/18 | 6/6 · 18/18 |
+| 0 dB | 6/6 · 18/18 | 6/6 · 18/18 | 6/6 · 18/18 |
+| −10 dB | 6/6 · 18/18 | 6/6 · 18/18 | 6/6 · 18/18 |
+| −20 dB | 0/6 · 4/18 | 6/6 · 18/18 | 6/6 · 18/18 |
+| Total | 24/30 · 76/90 | 30/30 · 90/90 | 30/30 · 90/90 |
+
+All 90 responses were valid. Against each baseline audio had 0 wins, 6 losses and 24 ties. The baselines tied on all 30. All six misses occurred in the final batch. There was one fresh noise draw per order per condition. Batch, session and noise level covary. The two hardest conditions warrant replication before estimating a threshold.
+
+Rechecked original result and schedule hashes, regenerated PCM and images, verified SNR tolerance, timestamps and saved predictions, replayed the FFT and rescored all three methods. The first two sessions used separate chats. Batches 3–5 used fresh subagent contexts with GPT-6.3 Astra low requested. Testers 4 and 5 reported injected earlier aggregate outcomes. They reported no previous trial answers. Exact runtime settings unverified.
+
+[Play all trials](https://angry-tacoz.github.io/ai-audio-capability-lab/#level3) · [Protocol](../../STUDY_PLAN.md)
+
+[Batch 1](published-01/results.json) · [Batch 2](published-02/results.json) · [Batch 3](published-03/results.json) · [Batch 4](published-04/results.json) · [Batch 5](published-05/results.json)
+
+Batches 3–5 used revision 8b92bd0. Each folder contains trial results and six WAVs numbered 0–5. Run python build.py to verify all five batches.
+
+## Earlier collection notes
 
 ## Batch 2 · +10 dB
 
-All three methods tied on every trial. The largest absolute SNR error was under 0.000006 dB. Across both batches each method scored 12/12 sequences and 36/36 positions. Performance at 0, −10 and −20 dB is still unknown.
+All three methods tied on every trial. The largest absolute SNR error was under 0.000006 dB. Across both batches each method scored 12/12 sequences and 36/36 positions.
 
 | Metric | Native audio | Visual | FFT baseline |
 |---|---:|---:|---:|

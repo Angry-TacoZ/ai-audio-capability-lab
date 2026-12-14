@@ -101,11 +101,11 @@ function switchLevel(){
   else a.removeAttribute('aria-current')
  })
  $('h1').textContent=noise?'White noise':close?'Close pitches':'Relative pitch'
- $('.intro p').textContent=noise?'All three methods ranked every sequence correctly at +20 dB and +10 dB. Three noisier batches remain unreported.':close?'Adjacent tones differ by 20 Hz. Batches 1 and 2 repeat the same six signals. Batch 3 centers on 500 Hz and Batch 4 on 800 Hz. Only the 600 Hz set was repeated.':'All three methods tied on clean tones. We paused after seeing 12 results to try closer pitches, preserving the remaining 48 trials.'
+ $('.intro p').textContent=noise?'Direct listening ranked all 24 sequences correctly through −10 dB, then missed all six at −20 dB. Spectrogram reading and FFT each scored 30/30.':close?'Adjacent tones differ by 20 Hz. Batches 1 and 2 repeat the same six signals. Batch 3 centers on 500 Hz and Batch 4 on 800 Hz. Only the 600 Hz set was repeated.':'All three methods tied on clean tones. We paused after seeing 12 results to try closer pitches, preserving the remaining 48 trials.'
  $('header nav a').href='https://github.com/Angry-TacoZ/ai-audio-capability-lab/blob/main/'+(noise?'evidence/level3/README.md':close?'evidence/level2-batch-04/README.md':'COMPARISON.md')
  $('#batch').replaceChildren(new Option('All completed batches',0))
  $('#metric').value='exact'
- for(let i=1;i<=data.length/6;i++) $('#batch').add(new Option('Batch '+i+(noise?' · +'+data[(i-1)*6].target_db+' dB':close?(i===4?' · 780–820 Hz':i===3?' · 480–520 Hz':' · 580–620 Hz'):''),i))
+ for(let i=1;i<=data.length/6;i++) $('#batch').add(new Option('Batch '+i+(noise?' · '+(data[(i-1)*6].target_db>0?'+':'')+data[(i-1)*6].target_db+' dB':close?(i===4?' · 780–820 Hz':i===3?' · 480–520 Hz':' · 580–620 Hz'):''),i))
  render()
 }
 const audio=$('audio'), clip=$('#clip')
@@ -143,7 +143,7 @@ function render(event){
  const b=+$('#batch').value,m=$('#metric').value
  rows=data.filter(r=>!b||r.batch===b)
  const n=rows.length,total=n*(m==='exact'?1:3)
- $('#progress').textContent=(noise?'2 of 5 batches · ':close?n+' trials · ':'Paused at 12 / 60 · ')+new Set(rows.map(r=>r.sha256)).size+' distinct signals'
+ $('#progress').textContent=(noise?'5 of 5 batches · ':close?n+' trials · ':'Paused at 12 / 60 · ')+new Set(rows.map(r=>r.sha256)).size+' distinct signals'
  $('#bars').innerHTML=keys.map((k,i)=>{
  const a=rows.map(r=>r[k]),hits=a.reduce((s,r)=>s+Number(r[m]),0)
  const avg=a.reduce((s,r)=>s+(r.ms??r.seconds),0)/n
