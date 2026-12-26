@@ -8,14 +8,15 @@ I wanted to find new music by figuring out what grabs me in the first five secon
 
 <!-- When publishing a level, add its verified dashboard link, status, exact scores and evidence here. -->
 
-Select a level to play the clips and inspect individual predictions. Scores count complete pitch orders ranked correctly.
+Select a level to play the clips and inspect individual predictions. Levels 1–4 score pitch order. Level 5 scores transition type and timing within half a second, including six unchanged controls.
 
-| Interactive dashboard | Status | Native audio | Spectrogram | FFT | Evidence |
+| Interactive dashboard | Status | Native audio | Spectrogram | Signal processing | Evidence |
 |---|---|---:|---:|---:|---|
 | [Level 1 · Wide intervals](https://angry-tacoz.github.io/ai-audio-capability-lab/#level1) | Paused at 12 of 60 | 12/12 | 12/12 | 12/12 | [Rules and results](evidence/pitch60/README.md) |
 | [Level 2 · Close pitches](https://angry-tacoz.github.io/ai-audio-capability-lab/#level2) | Complete · 4 batches | 2/24 | 21/24 | 24/24 | [Results and limitations](evidence/level2-batch-04/README.md) |
 | [Level 3 · White noise](https://angry-tacoz.github.io/ai-audio-capability-lab/#level3) | Complete · 5 batches | 24/30 | 30/30 | 30/30 | [Batch evidence](evidence/level3/README.md) |
 | [Level 4 · Competing voices](https://angry-tacoz.github.io/ai-audio-capability-lab/#level4) | Complete · 6 batches | 13/36 | 36/36 | 6/36 | [Evidence and harmonic comparator (36/36)](evidence/level4/README.md) |
+| [Level 5 · Musical transitions](https://angry-tacoz.github.io/ai-audio-capability-lab/#level5) | Complete · 6 batches | 34/36 | 36/36 | 36/36 | [Timeline results and limits](evidence/level5/README.md) |
 
 [Level 3 protocol](STUDY_PLAN.md) · [Fresh-chat runbook](RUNBOOK.md)
 

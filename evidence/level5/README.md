@@ -1,6 +1,6 @@
 # Level 5 · Musical transitions
 
-Local review · 36 six-second synthetic clips. Exact requires the right type and a timestamp within half a second. Controls require a correct none.
+[Interactive timeline](https://angry-tacoz.github.io/ai-audio-capability-lab/#level5) · [Protocol](../../LEVEL5.md) · 36 six-second synthetic clips. Exact requires the right type and a timestamp within half a second. Controls require a correct none.
 
 | Condition | Audio | Image | Signal detector |
 |---|---:|---:|---:|
@@ -79,7 +79,7 @@ Audio vs dsp · 0 wins, 2 losses, 34 ties.
 
 ## Verification and limits
 
-Local protocol and reference implementation 52be761. Run python -m unittest and python verify5.py from the repository root with the pinned requirements. Both the reference and the candidate responses use the same clips. Files 0–5 are WAVs and 6–11 are image presentations. Each results file records image slots, raw observations, timestamps and detector outputs. The private schedule and session notes remain in runs/level5.
+Frozen protocol and reference implementation 52be761. Use a full clone with Git history. Run `python -m unittest` and `python verify5.py` from the repository root with the pinned requirements. Both the reference and the candidate responses use the same clips. Files 0–5 are WAVs and 6–11 are image presentations. Each results file records image slots, raw observations, timestamps and detector outputs. The private schedule and session notes remain in runs/level5.
 
 Each tester received six audio clips before six shuffled images in one fresh context. This permits cross-modal carryover. Earlier project context was present. GPT-6.3 Astra low was requested. Exact runtime settings and cost were unverified. Model times include orchestration. Detector time covers local signal analysis. Only labels and times were scored. No human review scores for the free text.
 

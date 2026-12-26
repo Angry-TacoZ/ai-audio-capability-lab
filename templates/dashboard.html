@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Relative pitch · James Lane Audio Lab</title>
+<title>Audio evaluations · James Lane Audio Lab</title>
 <style>
 *{box-sizing:border-box}
 :root{--paper:#f5f3ec;--ink:#202321;--accent:#ff6436;--rule:#cccac1;--mono:'Courier New',monospace}
@@ -70,15 +70,26 @@ h2{font-size:25px}section{margin:26px 0}
 .valid:after{content:' valid responses'}
 }
 [aria-current]{font-weight:bold;border-bottom:3px solid #ef5222}
+#signal.timeline{display:block;background-size:16.666667% 100%,16.666667% 100%;background-image:linear-gradient(90deg,#ffffff22 1px,transparent 1px);padding:8px 0}
+.timeline #cursor{top:8px;height:85px;z-index:2}
+.timeline svg{display:block;width:100%;height:85px;color:#ff865d}
+.axis{display:flex;justify-content:space-between;font:12px var(--mono);color:#cad1cf}
+.lane{position:relative;height:42px;border-top:1px solid #ffffff30;display:flex;align-items:center;justify-content:space-between;font:14px var(--mono)}
+.lane i{position:absolute;transform:translateX(-50%);width:12px;height:12px;background:#7dddd0;border-radius:50%}
+.lane.reference i{border-radius:0;background:#fff;transform:translateX(-50%) rotate(45deg)}
+.lane.wrong{color:#ff956e}.lane.wrong i{background:var(--accent)}
+#signal .window{position:absolute;top:0;bottom:0;background:#ffffff10;width:16.666667%;pointer-events:none}
+#seek{width:100%;accent-color:var(--accent);margin:8px 0}
+@media(max-width:720px){.lane{font-size:12px;height:44px;align-items:flex-start;padding-top:5px}.lane i{top:26px;width:10px;height:10px}.timeline #cursor{height:56px}.timeline svg{height:56px}}
 </style>
 <header><div class="brand"><svg width="35" height="28" viewBox="0 0 35 28" aria-hidden="true"><path stroke="#ef5222" stroke-width="4" d="M3 10v8M10 4v20M17 0v28M24 6v16M31 10v8"/></svg>James Lane / Audio Lab</div>
 <nav><a href="https://github.com/Angry-TacoZ/ai-audio-capability-lab/blob/main/COMPARISON.md">Protocol ↗</a><a href="https://github.com/Angry-TacoZ/ai-audio-capability-lab">GitHub ↗</a></nav></header>
-<main><nav style="margin-top:22px;flex-wrap:wrap"><a href="#level1">Level 1 · Wide intervals</a><a href="#level2">Level 2 · Close pitches</a><a href="#level3">Level 3 · White noise</a><a href="#level4">Level 4 · Competing voices</a></nav><div class="row intro"><div><h1>Relative pitch</h1><p>Can a model rank three tones by ear as accurately as it can by reading a spectrogram? A frequency detector provides the baseline.</p></div>
+<main><nav style="margin-top:22px;flex-wrap:wrap"><a href="#level1">Level 1 · Wide intervals</a><a href="#level2">Level 2 · Close pitches</a><a href="#level3">Level 3 · White noise</a><a href="#level4">Level 4 · Competing voices</a><a href="#level5">Level 5 · Musical transitions</a></nav><div class="row intro"><div><h1>Relative pitch</h1><p>Can a model rank three tones by ear as accurately as it can by reading a spectrogram? A frequency detector provides the baseline.</p></div>
 <div><div id="progress"></div><select aria-label="Batch" id="batch"><option value="0">All completed batches</option></select></div></div>
 <div id="deck">
 <div class="row"><div class="transport"><button id="play">▶ Play</button><span id="clock">0.00 / 1.50 s</span></div>
 <div class="transport"><button id="prev" aria-label="Previous trial">←</button><select id="clip" aria-label="Trial"></select><button id="next" aria-label="Next trial">→</button></div></div>
-<audio preload="auto"></audio><div id="signal"></div>
+<audio preload="auto"></audio><div id="signal"></div><input type="range" aria-label="Seek in seconds" id="seek" min="0" max="6" step="0.01" hidden>
 <div class="row"><small>First 10 ms of each tone · 0.4 s tone + 0.1 s tone gap</small><details><summary>View spectrogram</summary><img alt="Waveform above spectrogram, with frequency increasing upward"></details></div>
 </div>
 <section><div class="row"><h2>Method comparison</h2><select id="metric" aria-label="Score"><option value="exact">Entire sequence</option><option value="positions_correct">Individual tones</option></select></div>
@@ -90,23 +101,58 @@ h2{font-size:25px}section{margin:26px 0}
 <footer><b>What the pilot tells us</b><p>The wide intervals hid differences that appeared at 20 Hz spacing. Six orders per batch cannot establish a threshold or predict performance on music. No earlier model was tested.</p></footer></main>
 <script>
 const studies=/*DATA*/, $=s=>document.querySelector(s), keys=['audio','dsp','visual'], names=['Native audio','FFT detector','Image only']
-let rows,data,close,noise,voices
+let rows,data,close,noise,voices,music
+const pitchNote=$('.note').textContent, pitchCaption=$('#deck small').textContent, pitchFooter=$('footer p').textContent
+const metric=$('#metric')
+function formatEvent(kind,t){
+ return kind==='none'?'Unchanged':kind+' · '+t+' s'
+}
+function timeline(r){
+ const target=r.at===null?'':'<div class="window" style="left:'+100*(r.at-.5)/6+'%"></div>'
+ const marks=r.envelope.map((v,i)=>'M'+i+' '+(-v)+'V'+v).join('')
+ $('#signal').innerHTML=target+'<svg aria-hidden="true" viewBox="0 -27000 900 54000" preserveAspectRatio="none"><path stroke="currentColor" d="'+marks+'"/></svg><div class="axis">'+Array.from({length:7},(_,i)=>'<span>'+i+'s</span>').join('')+'</div>'
+ const results=[{label:r.kind,time:r.at,success:true},...keys.map(k=>r[k])]
+ results.forEach((a,i)=>{
+  const lane=document.createElement('div')
+  lane.className='lane'+(i===0?' reference':a.success?'':' wrong')
+  lane.append(['Actual','Audio','Detector','Image'][i])
+  if(a.time!==null){
+   const point=document.createElement('i')
+   point.style.left=100*a.time/6+'%'
+   lane.append(point)
+  }
+  const label=document.createElement('span')
+  label.textContent=formatEvent(a.label,a.time)
+  lane.append(label)
+  $('#signal').append(lane)
+ })
+ $('#signal').insertAdjacentHTML('beforeend','<div id="cursor"></div>')
+}
+$('#seek').oninput=e=>{audio.currentTime=Number(e.target.value);tick()}
 function switchLevel(){
  close=location.hash==='#level2'
  noise=location.hash==='#level3'
  voices=location.hash==='#level4'
+ music=location.hash==='#level5'
  keys.length=names.length=3
+ names[1]=music?'Signal detector':'FFT detector'
+ metric.replaceChildren(...(music?[['exact','Type + timing'],['correct_class','Type only']]:[['exact','Entire sequence'],['positions_correct','Individual tones']]).map(([v,t])=>new Option(t,v)))
+ $('#signal').classList.toggle('timeline',music)
+ $('#seek').hidden=!music
+ $('#deck small').textContent=music?'Diamond = actual · band = ±0.5 s · orange = miss':pitchCaption
+ $('.note').textContent=music?'Timeline colors always show the combined score. Type + timing requires the right change within half a second, or a correct unchanged verdict. Six clips are controls. Detector times exclude delivery. Model times include tool overhead.':pitchNote
+ $('footer p').textContent=music?'These are synthetic six-second patterns. The detector knows the beat grid. Each tester heard audio before seeing shuffled images, so familiarity could help the image route.':pitchFooter
  if(voices){keys.push('harmonic');names.push('Harmonic')}
  $('thead tr').innerHTML='<th>Trial</th><th>Target</th>'+names.map(n=>'<th>'+n+'</th>').join('')
- const level=voices?4:noise?3:close?2:1
+ const level=music?5:voices?4:noise?3:close?2:1
  data=studies.filter(r=>r.level===level)
  document.querySelectorAll('main nav a').forEach((a,i)=>{
   if(i===level-1)a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
  })
- $('h1').textContent=voices?'Competing voices':noise?'White noise':close?'Close pitches':'Relative pitch'
- $('.intro p').textContent=voices?'Track the buzzy voice through a competing whistle. Labels show the target. Peak FFT followed the whistle 30 times. The harmonic detector knew the target frequencies.':noise?'Direct listening ranked all 24 sequences correctly through −10 dB, then missed all six at −20 dB. Spectrogram reading and FFT each scored 30/30.':close?'Adjacent tones differ by 20 Hz. Batches 1 and 2 repeat the same six signals. Batch 3 centers on 500 Hz and Batch 4 on 800 Hz. Only the 600 Hz set was repeated.':'All three methods tied on clean tones. We paused after seeing 12 results to try closer pitches, preserving the remaining 48 trials.'
- $('header nav a').href='https://github.com/Angry-TacoZ/ai-audio-capability-lab/blob/main/'+(voices?'evidence/level4/README.md':noise?'evidence/level3/README.md':close?'evidence/level2-batch-04/README.md':'COMPARISON.md')
+ $('h1').textContent=music?'Musical transitions':voices?'Competing voices':noise?'White noise':close?'Close pitches':'Relative pitch'
+ $('.intro p').textContent=music?'Listen for the change and compare the predictions with the actual time. In batch 5, trial 6, the audio estimate lands a second late.':voices?'Track the buzzy voice through a competing whistle. Labels show the target. Peak FFT followed the whistle 30 times. The harmonic detector knew the target frequencies.':noise?'Direct listening ranked all 24 sequences correctly through −10 dB, then missed all six at −20 dB. Spectrogram reading and FFT each scored 30/30.':close?'Adjacent tones differ by 20 Hz. Batches 1 and 2 repeat the same six signals. Batch 3 centers on 500 Hz and Batch 4 on 800 Hz. Only the 600 Hz set was repeated.':'All three methods tied on clean tones. We paused after seeing 12 results to try closer pitches, preserving the remaining 48 trials.'
+ $('header nav a').href='https://github.com/Angry-TacoZ/ai-audio-capability-lab/blob/main/'+(music?'LEVEL5.md':voices?'evidence/level4/README.md':noise?'evidence/level3/README.md':close?'evidence/level2-batch-04/README.md':'COMPARISON.md')
  $('#batch').replaceChildren(new Option('All completed batches',0))
  $('#metric').value='exact'
  for(let i=1;i<=data.length/6;i++) $('#batch').add(new Option('Batch '+i+(voices?' · '+['Pilot','Replication','Target +6 dB','Target −6 dB','Mellow','Contrary motion'][i-1]:noise?' · '+(data[(i-1)*6].target_db>0?'+':'')+data[(i-1)*6].target_db+' dB':close?(i===4?' · 780–820 Hz':i===3?' · 480–520 Hz':' · 580–620 Hz'):''),i))
@@ -116,8 +162,10 @@ const audio=$('audio'), clip=$('#clip')
 let frame
 function tick(){
  const t=audio.currentTime
- $('#cursor').style.left=100*t/1.5+'%'
- $('#clock').textContent=t.toFixed(2)+' / 1.50 s'
+ const duration=music?6:1.5
+ if(music) $('#seek').value=t
+ $('#cursor').style.left=100*t/duration+'%'
+ $('#clock').textContent=t.toFixed(2)+' / '+duration.toFixed(2)+' s'
  document.querySelectorAll('.tone').forEach((el,i)=>el.classList.toggle('active',!audio.paused && t>=i*.5 && t<i*.5+.4))
  if(!audio.paused) frame=requestAnimationFrame(tick)
 }
@@ -133,52 +181,60 @@ $('#next').onclick=()=>move(1)
 function inspect(){
  audio.pause()
  const r=rows[$('#clip').selectedIndex]
- $('audio').src='data:audio/wav;base64,'+r.wav
+ $('audio').src=music?r.src:'data:audio/wav;base64,'+r.wav
  $('img').src=r.image
+ if(music)timeline(r)
+ else {
  const view=new DataView(Uint8Array.from(atob(r.wav),c=>c.charCodeAt(0)).buffer)
  $('#signal').innerHTML=(r.target||r.dsp.peaks).map((hz,i)=>{
   const pts=Array.from({length:240},(_,j)=>j+','+view.getInt16(44+2*(12000*i+j),true)/(noise||voices?700:200)).join(' ')
   return '<div class="tone"><span>0'+(i+1)+' / '+r.audio.expected[i].toUpperCase()+'</span><svg viewBox="0 -50 240 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span>'+hz+' Hz</span></div>'
  }).join('')+'<div id="cursor"></div>'
+ }
  document.querySelectorAll('tbody tr').forEach((tr,i)=>tr.classList.toggle('current',i===clip.selectedIndex))
  tick()
 }
 function render(event){
  const b=+$('#batch').value,m=$('#metric').value
  rows=data.filter(r=>!b||r.batch===b)
- const n=rows.length,total=n*(m==='exact'?1:3)
- $('#progress').textContent=(voices?'6 of 6 batches · ':noise?'5 of 5 batches · ':close?n+' trials · ':'Paused at 12 / 60 · ')+new Set(rows.map(r=>r.sha256)).size+' distinct signals'
+ const n=rows.length,total=n*(m==='positions_correct'?3:1)
+ $('#progress').textContent=((voices||music)?'6 of 6 batches · ':noise?'5 of 5 batches · ':close?n+' trials · ':'Paused at 12 / 60 · ')+new Set(rows.map(r=>r.sha256)).size+' distinct signals'
  $('#bars').innerHTML=keys.map((k,i)=>{
  const a=rows.map(r=>r[k]),hits=a.reduce((s,r)=>s+Number(r[m]),0)
  const avg=a.reduce((s,r)=>s+(r.ms??r.seconds),0)/n
- const ticks=a.flatMap(r=>m==='exact'?[r]:r.prediction.map((v,j)=>({exact:v===r.expected[j]}))).map(r=>'<i class="'+(r.exact?'':'miss')+'"></i>').join('')
+ const ticks=a.flatMap(r=>m!=='positions_correct'?[{exact:r[m]}]:r.prediction.map((v,j)=>({exact:v===r.expected[j]}))).map(r=>'<i class="'+(r.exact?'':'miss')+'"></i>').join('')
  return '<article><b>'+names[i]+'</b><div class="track" aria-hidden="true">'+ticks+'</div><span>'+hits+' / '+total+' <small>'+Number((100*hits/total).toFixed(1))+'%</small></span><span class="valid">'+a.filter(r=>!r.status||r.status==='valid').length+'/'+n+'</span><span>'+avg.toFixed(2)+(i===1||i===3?' ms':' s')+'</span></article>'
  }).join('')
  $('#pairs').textContent=keys.slice(1).map((k,i)=>{
- const w=rows.filter(r=>r.audio.exact&&!r[k].exact).length,l=rows.filter(r=>!r.audio.exact&&r[k].exact).length
+ const score=music?m:'exact'
+ const w=rows.filter(r=>r.audio[score]&&!r[k][score]).length,l=rows.filter(r=>!r.audio[score]&&r[k][score]).length
  return 'Audio vs '+names[i+1]+': '+w+' wins, '+l+' losses, '+(n-w-l)+' ties.'
  }).join(' ')
  if(event?.target===$('#metric')) return
  clip.replaceChildren()
  $('tbody').replaceChildren()
  rows.forEach(r=>{
- const prefix=(close||noise||voices)&&!b?'B'+r.batch+' · ':''
+ const prefix=(close||noise||voices||music)&&!b?'B'+r.batch+' · ':''
  $('#clip').add(new Option(prefix+'Trial '+r.trial))
  const tr=$('tbody').insertRow()
  const btn=document.createElement('button')
  btn.textContent='↗ '+prefix+String(r.trial).padStart(2,'0')
  btn.onclick=()=>{clip.selectedIndex=tr.sectionRowIndex;inspect();$('#play').focus();$('#deck').scrollIntoView({block:'center'})}
  tr.insertCell().append(btn)
- ;[r.audio.expected,...keys.map(k=>r[k].prediction)].forEach(a=>tr.insertCell().textContent=a.join(' · '))
+ if(music){
+  tr.insertCell().textContent=formatEvent(r.kind,r.at)
+  for(const k of keys)tr.insertCell().textContent=formatEvent(r[k].label,r[k].time)
+ }else [r.audio.expected,...keys.map(k=>r[k].prediction)].forEach(a=>tr.insertCell().textContent=a.join(' · '))
  })
+ if(music&&!b)clip.selectedIndex=rows.findIndex(r=>!r.audio.success)
  inspect()
 }
 $('#batch').onchange=$('#metric').onchange=render
 $('#clip').onchange=inspect
 $('#download').onclick=()=>{
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify(rows.map(({wav,...r})=>r),null,2)],{type:'application/json'}))
- a.download='pitch-level-'+data[0].level+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(rows.map(({wav,envelope,...r})=>r),null,2)],{type:'application/json'}))
+ a.download='audio-level-'+data[0].level+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 window.onhashchange=switchLevel
 switchLevel()

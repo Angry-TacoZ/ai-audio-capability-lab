@@ -88,6 +88,31 @@ def voices(out):
     study.BATCH = 1
 
 
+def transitions(out):
+    import shutil
+    import wave
+    import numpy as np
+    from level3 import digest
+
+    for batch in range(1, 7):
+        folder = Path(f"evidence/level5/batch-{batch:02}")
+        for row in load(folder / "results.json"):
+            stem = f"transition-{batch}-{row['trial']}"
+            wav = folder / f"{row['trial']-1}.wav"
+            png = folder / f"{row['image_slot']}.png"
+            assert digest(wav) == row["wav"] and digest(png) == row["png"]
+            with wave.open(str(wav)) as source:
+                samples = np.frombuffer(source.readframes(72000), "<i2")
+            shutil.copyfile(wav, out / (stem + ".wav"))
+            shutil.copyfile(png, out / (stem + ".png"))
+            row.update(level=5, batch=batch, image=stem+".png", src=stem+".wav",
+                       sha256=row.pop("wav"), envelope=abs(samples.reshape(900,80)).max(axis=1).tolist())
+            for k in ("audio", "visual", "dsp"):
+                row[k]["exact"] = row[k]["success"]
+            row["dsp"]["ms"] = row["dsp"]["seconds"] * 1000
+            yield row
+
+
 if __name__ == "__main__":
     data = collect()
     for batch in range(1, 5):
@@ -106,9 +131,10 @@ if __name__ == "__main__":
     for batch, target_db in enumerate((20, 10, 0, -10, -20), 1):
         data.extend(noise_trials(out, batch, target_db))
     data.extend(voices(out))
+    data.extend(transitions(out))
     page = Path("templates/dashboard.html").read_text(encoding="utf-8-sig")
     (out / "index.html").write_text(page.replace("/*DATA*/", json.dumps(data).replace("<", r"\u003c")), encoding="utf8", newline="\n")
-    for level in (1, 2, 3, 4):
+    for level in (1, 2, 3, 4, 5):
         for k in ("audio", "dsp", "visual"):
             results = [r[k] for r in data if r["level"] == level]
             print(level, k, sum(r["exact"] for r in results), "of", len(results))
