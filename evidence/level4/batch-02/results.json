@@ -1,0 +1,638 @@
+[
+  {
+    "trial": 1,
+    "image_order": 3,
+    "order": [
+      "low",
+      "middle",
+      "high"
+    ],
+    "other": [
+      "high",
+      "low",
+      "middle"
+    ],
+    "wav": "deb0b6721ef869a69a53a6208f8f3ff91147614e5131cfa4882b18bcba008f99",
+    "png": "eb50c5c0bd83294457874c4188677a2d689afeab1827920cffb92405796cb965",
+    "audio": {
+      "raw": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "dispatch": 1797221896.073249,
+      "utc": 1797221898.876817,
+      "seconds": 2.803567886352539,
+      "expected": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "prediction": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "positions_correct": 1,
+      "exact": false,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "dispatch": 1797221923.5534701,
+      "utc": 1797221925.856944,
+      "seconds": 2.303473949432373,
+      "expected": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "prediction": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "prediction": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "positions_correct": 0,
+      "exact": false,
+      "status": "valid",
+      "seconds": 0.0023701998870819807,
+      "peaks": [
+        730.0,
+        310.0,
+        470.0
+      ],
+      "error": null
+    },
+    "harmonic": {
+      "expected": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "prediction": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.00017489981837570667,
+      "peaks": [
+        250,
+        400,
+        650
+      ],
+      "error": null
+    }
+  },
+  {
+    "trial": 2,
+    "image_order": 2,
+    "order": [
+      "high",
+      "low",
+      "middle"
+    ],
+    "other": [
+      "middle",
+      "high",
+      "low"
+    ],
+    "wav": "01e955a3b5c9a104af4a5bd86a04b3627ed75298a2bd4cf1375d8261eca7326f",
+    "png": "46b789bb469515b6553ce238a64c61f81a065907276ec20bfae344d14a35dbf3",
+    "audio": {
+      "raw": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "dispatch": 1797221899.337969,
+      "utc": 1797221902.0799215,
+      "seconds": 2.741952419281006,
+      "expected": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "prediction": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "positions_correct": 1,
+      "exact": false,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "dispatch": 1797221920.8931105,
+      "utc": 1797221923.1774714,
+      "seconds": 2.284360885620117,
+      "expected": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "prediction": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "prediction": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "positions_correct": 0,
+      "exact": false,
+      "status": "valid",
+      "seconds": 0.0002026997972279787,
+      "peaks": [
+        470.0,
+        730.0,
+        310.0
+      ],
+      "error": null
+    },
+    "harmonic": {
+      "expected": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "prediction": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.00015690014697611332,
+      "peaks": [
+        650,
+        250,
+        400
+      ],
+      "error": null
+    }
+  },
+  {
+    "trial": 3,
+    "image_order": 5,
+    "order": [
+      "high",
+      "middle",
+      "low"
+    ],
+    "other": [
+      "low",
+      "high",
+      "middle"
+    ],
+    "wav": "958dbb08045f634f9bad5f1b48f7c9b948e76dc2aaee18d856c8ef1011910cd5",
+    "png": "c7c40d6cc0e041151cf7fb071c3906920b8f7f8b3b5198ab9746297fb871b38c",
+    "audio": {
+      "raw": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "dispatch": 1797221902.4890158,
+      "utc": 1797221906.1927452,
+      "seconds": 3.7037293910980225,
+      "expected": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "prediction": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "positions_correct": 1,
+      "exact": false,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "dispatch": 1797221928.7381923,
+      "utc": 1797221930.7403376,
+      "seconds": 2.002145290374756,
+      "expected": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "prediction": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "prediction": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "positions_correct": 0,
+      "exact": false,
+      "status": "valid",
+      "seconds": 0.00019359984435141087,
+      "peaks": [
+        310.0,
+        730.0,
+        470.0
+      ],
+      "error": null
+    },
+    "harmonic": {
+      "expected": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "prediction": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.00015230011194944382,
+      "peaks": [
+        650,
+        400,
+        250
+      ],
+      "error": null
+    }
+  },
+  {
+    "trial": 4,
+    "image_order": 6,
+    "order": [
+      "low",
+      "high",
+      "middle"
+    ],
+    "other": [
+      "high",
+      "middle",
+      "low"
+    ],
+    "wav": "b4531d4df4bde8a26a7609a9597e2f8a37a38e7c166f45a175e3cda1e92ecbde",
+    "png": "46139280ae9431b95eb6749fbe84d697cabb8b3381b37b80ca33bcde0e881c56",
+    "audio": {
+      "raw": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "dispatch": 1797221906.658268,
+      "utc": 1797221909.5112662,
+      "seconds": 2.8529982566833496,
+      "expected": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "prediction": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "positions_correct": 1,
+      "exact": false,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "dispatch": 1797221931.115616,
+      "utc": 1797221934.4716017,
+      "seconds": 3.355985641479492,
+      "expected": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "prediction": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "prediction": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "positions_correct": 0,
+      "exact": false,
+      "status": "valid",
+      "seconds": 0.00017699995078146458,
+      "peaks": [
+        730.0,
+        470.0,
+        310.0
+      ],
+      "error": null
+    },
+    "harmonic": {
+      "expected": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "prediction": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.0001496998593211174,
+      "peaks": [
+        250,
+        650,
+        400
+      ],
+      "error": null
+    }
+  },
+  {
+    "trial": 5,
+    "image_order": 4,
+    "order": [
+      "middle",
+      "low",
+      "high"
+    ],
+    "other": [
+      "high",
+      "middle",
+      "low"
+    ],
+    "wav": "69c5b5e8198b41841d4678840ccefa5f00cfae2aa28587418c472014038521b0",
+    "png": "9f044e6fc985df179ddcbbfdefe74e1e74e0c8c375271ba3f65e26189cf2b004",
+    "audio": {
+      "raw": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "dispatch": 1797221909.9211621,
+      "utc": 1797221913.598583,
+      "seconds": 3.6774208545684814,
+      "expected": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "prediction": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "positions_correct": 1,
+      "exact": false,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "dispatch": 1797221926.2405596,
+      "utc": 1797221928.3433979,
+      "seconds": 2.1028382778167725,
+      "expected": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "prediction": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "prediction": [
+        "high",
+        "middle",
+        "low"
+      ],
+      "positions_correct": 0,
+      "exact": false,
+      "status": "valid",
+      "seconds": 0.0001705000177025795,
+      "peaks": [
+        730.0,
+        470.0,
+        310.0
+      ],
+      "error": null
+    },
+    "harmonic": {
+      "expected": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "prediction": [
+        "middle",
+        "low",
+        "high"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.000147900078445673,
+      "peaks": [
+        400,
+        250,
+        650
+      ],
+      "error": null
+    }
+  },
+  {
+    "trial": 6,
+    "image_order": 1,
+    "order": [
+      "middle",
+      "high",
+      "low"
+    ],
+    "other": [
+      "high",
+      "low",
+      "middle"
+    ],
+    "wav": "c527675a85c67c0501e09fdc93b68a42154f8b596588c6de919cdb83d19da07d",
+    "png": "162f0b1f9c7e6cc7188ef3b206337d43a0b013e559835bea3146a1d663d9dcef",
+    "audio": {
+      "raw": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "dispatch": 1797221913.9955647,
+      "utc": 1797221917.5415313,
+      "seconds": 3.545966625213623,
+      "expected": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "prediction": [
+        "low",
+        "high",
+        "middle"
+      ],
+      "positions_correct": 1,
+      "exact": false,
+      "status": "valid"
+    },
+    "visual": {
+      "raw": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "dispatch": 1797221917.9552305,
+      "utc": 1797221920.5000978,
+      "seconds": 2.5448672771453857,
+      "expected": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "prediction": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid"
+    },
+    "fft": {
+      "expected": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "prediction": [
+        "high",
+        "low",
+        "middle"
+      ],
+      "positions_correct": 0,
+      "exact": false,
+      "status": "valid",
+      "seconds": 0.00017339992336928844,
+      "peaks": [
+        730.0,
+        310.0,
+        470.0
+      ],
+      "error": null
+    },
+    "harmonic": {
+      "expected": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "prediction": [
+        "middle",
+        "high",
+        "low"
+      ],
+      "positions_correct": 3,
+      "exact": true,
+      "status": "valid",
+      "seconds": 0.00015119998715817928,
+      "peaks": [
+        400,
+        650,
+        250
+      ],
+      "error": null
+    }
+  }
+]

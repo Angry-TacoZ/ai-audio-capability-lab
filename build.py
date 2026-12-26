@@ -59,6 +59,35 @@ def noise_trials(out, batch, target_db):
                    dsp=dict(r["fft"], ms=1000*r["fft"]["seconds"]))
 
 
+def voices(out):
+    import level4 as study
+    for batch in study.CONDITIONS:
+        study.BATCH = batch
+        folder = Path(f"evidence/level4/batch-{batch:02}")
+        rows = load(folder / "results.json")
+        assert len(rows) == 6
+        for i, row in enumerate(rows):
+            assert row["trial"] == i+1
+            path = folder / f"{i}.wav"
+            samples = read_clip(path, row["wav"])
+            study.verify(samples, row["order"], row["other"])
+            image = f"voices-{batch}-{i}.png"
+            plot(samples.astype(float)*8000/28000, out / image)
+            assert study.digest(out / image) == row["png"]
+            for k, detector in (("fft", detect), ("harmonic", study.harmonic)):
+                assert detector(samples) == (row[k]["prediction"], row[k]["peaks"])
+                row[k]["ms"] = row[k]["seconds"]*1000
+            for method in ("audio", "visual", "fft", "harmonic"):
+                a = row[method]
+                assert all(a[k] == v for k,v in judge(row["order"], a["prediction"]).items())
+            row["dsp"] = row.pop("fft")
+            row["sha256"] = row.pop("wav")
+            row.update(level=4, batch=batch, image=image, wav=base64.b64encode(path.read_bytes()).decode(),
+                       target=[study.TARGET[k] for k in row["order"]])
+            yield row
+    study.BATCH = 1
+
+
 if __name__ == "__main__":
     data = collect()
     for batch in range(1, 5):
@@ -76,9 +105,10 @@ if __name__ == "__main__":
         row["wav"] = base64.b64encode(path.read_bytes()).decode()
     for batch, target_db in enumerate((20, 10, 0, -10, -20), 1):
         data.extend(noise_trials(out, batch, target_db))
+    data.extend(voices(out))
     page = Path("templates/dashboard.html").read_text(encoding="utf-8-sig")
     (out / "index.html").write_text(page.replace("/*DATA*/", json.dumps(data).replace("<", r"\u003c")), encoding="utf8", newline="\n")
-    for level in (1, 2, 3):
+    for level in (1, 2, 3, 4):
         for k in ("audio", "dsp", "visual"):
             results = [r[k] for r in data if r["level"] == level]
             print(level, k, sum(r["exact"] for r in results), "of", len(results))
