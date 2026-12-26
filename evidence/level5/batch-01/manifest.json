@@ -1,0 +1,10 @@
+{
+  "key": "c88ecafe5cfeebf26e7cf1f196f35d59813804bf1387fec3183b5b95716db2a7",
+  "revision": "52be761536aa5b182b150a99542e25fb5e9667a4",
+  "sources": {
+    "level5.py": "72b54897bb1a3afa27610246c9f21e6d6eacd1d9e2542e0a8d57e2cb55752dc5",
+    "LEVEL5.md": "2f5765a2a86395eb1f8f8e4d0878ea7959d1bc5a14b1a323c79dea87f97fdb81",
+    "compare.py": "d4e395fbfec60c1858d45fc00a8331e137aeaf5ed3f35e087d37b0e1f7693ad3",
+    "level3.py": "375981e43c6c1a063a645b8a229d970c6078649386c41a40f57d2d33ede22eda"
+  }
+}

@@ -1,0 +1,302 @@
+[
+  {
+    "kind": "drop",
+    "at": 2,
+    "seed": 3869003465680928,
+    "wav": "391fbbdbbc876fc4c5a9c495e7b33d0916fbcc14b26db7466ed5e928d176becd",
+    "png": "e226462f13b89fe4bd127385dfff1181e1e92e3fc6d8269067f3bb89c1738e0c",
+    "trial": 1,
+    "image_slot": 9,
+    "audio": {
+      "dispatch": 1798301048.5019996,
+      "utc": 1798301054.0411873,
+      "seconds": 5.539187669754028,
+      "raw": [
+        "drop",
+        "2",
+        "The chords build then abruptly become much quieter."
+      ],
+      "label": "drop",
+      "time": 2.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301093.518767,
+      "utc": 1798301097.239446,
+      "seconds": 3.7206788063049316,
+      "raw": [
+        "drop",
+        "2",
+        "A growing waveform abruptly shrinks to tiny evenly spaced pulses."
+      ],
+      "label": "drop",
+      "time": 2.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.002732000080868602,
+      "label": "drop",
+      "time": 2.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "timbre",
+    "at": 4,
+    "seed": 4735694993470013,
+    "wav": "e854c24e2848e3b76f92d4179da2d350877c3c5720eaa29f5ac6aea5622fd05e",
+    "png": "875472eccc9bce1e746716305da2838ae43554b3e1e704df643ba030960388dd",
+    "trial": 2,
+    "image_slot": 7,
+    "audio": {
+      "dispatch": 1798301054.425291,
+      "utc": 1798301059.8294168,
+      "seconds": 5.404125690460205,
+      "raw": [
+        "timbre",
+        "4",
+        "A brighter buzzing edge replaces the rounded tone."
+      ],
+      "label": "timbre",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301085.1343727,
+      "utc": 1798301088.674254,
+      "seconds": 3.5398812294006348,
+      "raw": [
+        "timbre",
+        "4",
+        "Extra high harmonics appear and persist above the repeating low bands."
+      ],
+      "label": "timbre",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0006525999633595347,
+      "label": "timbre",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "drop",
+    "at": 2,
+    "seed": 7455222352243482,
+    "wav": "99d9401addcb7baf42fb518816ab49ca066a3d9c6e3632d10b3bd55ae6288c40",
+    "png": "533846b589577a90de70d4369aa6cacf61cfa7461ef83649204dcfd595a26b1e",
+    "trial": 3,
+    "image_slot": 8,
+    "audio": {
+      "dispatch": 1798301060.2012367,
+      "utc": 1798301065.5173554,
+      "seconds": 5.3161187171936035,
+      "raw": [
+        "drop",
+        "2",
+        "Rising volume falls suddenly and stays low."
+      ],
+      "label": "drop",
+      "time": 2.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301089.085069,
+      "utc": 1798301093.1242328,
+      "seconds": 4.039163827896118,
+      "raw": [
+        "drop",
+        "2",
+        "The first four peaks grow before a sustained amplitude reduction."
+      ],
+      "label": "drop",
+      "time": 2.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0006534999702125788,
+      "label": "drop",
+      "time": 2.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "crescendo",
+    "at": 4,
+    "seed": 1519871847582240,
+    "wav": "d8062955a2b0254fff50fd2c2236e6b10031d972ec2ee8e4e1285d1b5d636ad3",
+    "png": "b84d75fcf6e4f52930121f521acbc8da2b2806ecafe1ea7a8df0765c76a70a1c",
+    "trial": 4,
+    "image_slot": 11,
+    "audio": {
+      "dispatch": 1798301065.9237092,
+      "utc": 1798301070.3667276,
+      "seconds": 4.443018436431885,
+      "raw": [
+        "crescendo",
+        "4",
+        "The final chord sequence grows progressively louder."
+      ],
+      "label": "crescendo",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301101.5574937,
+      "utc": 1798301105.481815,
+      "seconds": 3.924321413040161,
+      "raw": [
+        "crescendo",
+        "4",
+        "The final four pulses grow steadily in amplitude."
+      ],
+      "label": "crescendo",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0007075000321492553,
+      "label": "crescendo",
+      "time": 4.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "drop",
+    "at": 3.5,
+    "seed": 4153871689425796,
+    "wav": "be544bffafc2d4a8b24bd71db1f73b97ddb03c420eac957220d4915e6d7ce978",
+    "png": "b3dac91fa9b43882e2e6861514344c43f1ba12a450096a69536ec002165d3ef5",
+    "trial": 5,
+    "image_slot": 6,
+    "audio": {
+      "dispatch": 1798301070.7635226,
+      "utc": 1798301075.0237448,
+      "seconds": 4.2602221965789795,
+      "raw": [
+        "drop",
+        "3.5",
+        "A loud peak gives way to much softer chords."
+      ],
+      "label": "drop",
+      "time": 3.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301080.4643886,
+      "utc": 1798301084.7200942,
+      "seconds": 4.2557055950164795,
+      "raw": [
+        "drop",
+        "3.5",
+        "Increasing peaks collapse to small pulses for the rest of the plot."
+      ],
+      "label": "drop",
+      "time": 3.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0006995000876486301,
+      "label": "drop",
+      "time": 3.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "none",
+    "at": null,
+    "seed": 1585623477516422,
+    "wav": "1396975a92e6a3724f1440591b0dc1d81de052524e71a38709120863b39982be",
+    "png": "0fd736f77f0d5d3f6fe6a59a770f40088bfe67ae7edc3ac24425968729a37345",
+    "trial": 6,
+    "image_slot": 10,
+    "audio": {
+      "dispatch": 1798301075.4149823,
+      "utc": 1798301080.0801542,
+      "seconds": 4.66517186164856,
+      "raw": [
+        "none",
+        "-",
+        "The same four tones repeat with steady pacing and volume."
+      ],
+      "label": "none",
+      "time": null,
+      "status": "valid",
+      "correct_class": true,
+      "timed": false,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301097.6290243,
+      "utc": 1798301101.1720984,
+      "seconds": 3.543074131011963,
+      "raw": [
+        "none",
+        "-",
+        "Frequency bands repeat every four beats with similar peak heights."
+      ],
+      "label": "none",
+      "time": null,
+      "status": "valid",
+      "correct_class": true,
+      "timed": false,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0007072999142110348,
+      "label": "none",
+      "time": null,
+      "status": "valid",
+      "correct_class": true,
+      "timed": false,
+      "success": true
+    }
+  }
+]

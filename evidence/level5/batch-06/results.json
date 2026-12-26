@@ -1,0 +1,302 @@
+[
+  {
+    "kind": "alternate",
+    "at": 3,
+    "seed": 7064935866882776,
+    "wav": "facb8c7a51486446f24aa0e9c2c21af7dcfcb72ac24bb8f08f95d4dfd6a62405",
+    "png": "822a6450f602d3778e16157220689c006aee721708e6319481f79883e1901f7a",
+    "trial": 1,
+    "image_slot": 9,
+    "audio": {
+      "dispatch": 1798301160.1231513,
+      "utc": 1798301165.08989,
+      "seconds": 4.966738700866699,
+      "raw": [
+        "alternate",
+        "3",
+        "Brighter ringing chords switch back to the soft tone and brighten again."
+      ],
+      "label": "alternate",
+      "time": 3.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301208.0217514,
+      "utc": 1798301211.5797632,
+      "seconds": 3.558011770248413,
+      "raw": [
+        "alternate",
+        "3",
+        "Upper harmonics appear for a second, disappear, then return."
+      ],
+      "label": "alternate",
+      "time": 3.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.00343879999127239,
+      "label": "alternate",
+      "time": 3.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "tempo",
+    "at": 2,
+    "seed": 3813003473397324,
+    "wav": "91bca3a49735c0b284e316e493bdbf19b133c59a42ab6bbd8a2f7ea82d0ca5c4",
+    "png": "8a2e249a65b8669ee5e8b965c70b226af4366dd1d116a82be1d4c8e623c5f116",
+    "trial": 2,
+    "image_slot": 10,
+    "audio": {
+      "dispatch": 1798301165.4727519,
+      "utc": 1798301170.0984778,
+      "seconds": 4.625725984573364,
+      "raw": [
+        "tempo",
+        "2.5",
+        "The evenly spaced low chords start pulsing twice as quickly."
+      ],
+      "label": "tempo",
+      "time": 2.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301211.9699783,
+      "utc": 1798301215.2862446,
+      "seconds": 3.3162662982940674,
+      "raw": [
+        "tempo",
+        "2",
+        "Pulse spacing halves and stays short."
+      ],
+      "label": "tempo",
+      "time": 2.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0006970999529585242,
+      "label": "tempo",
+      "time": 2.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "crescendo",
+    "at": 4,
+    "seed": 98390646408682,
+    "wav": "b874bc1352721b37a0be8a3ef71ee34077b5a8fef603d82ed63bbbcdcfe67871",
+    "png": "7e28f2fd378257b1618f15c7653e208fb52ac9d89bc5ff6f59e5590e4fdadfd9",
+    "trial": 3,
+    "image_slot": 8,
+    "audio": {
+      "dispatch": 1798301170.478406,
+      "utc": 1798301175.4596841,
+      "seconds": 4.98127818107605,
+      "raw": [
+        "crescendo",
+        "4",
+        "The last group of notes gradually gets louder."
+      ],
+      "label": "crescendo",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301201.946945,
+      "utc": 1798301207.6443827,
+      "seconds": 5.697437763214111,
+      "raw": [
+        "crescendo",
+        "4",
+        "The amplitude envelope grows progressively in the final two seconds."
+      ],
+      "label": "crescendo",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0007139999652281404,
+      "label": "crescendo",
+      "time": 4.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "tempo",
+    "at": 2,
+    "seed": 675380689315521,
+    "wav": "5213673f4ce199f802952686806813bf7c7b9f2b3b20977418b525de23ab6c94",
+    "png": "7ebcf7c890029970ad9ecf80098f4d92477dabfd21e837a8bc2157e57562aa7a",
+    "trial": 4,
+    "image_slot": 11,
+    "audio": {
+      "dispatch": 1798301175.8496118,
+      "utc": 1798301181.63334,
+      "seconds": 5.783728122711182,
+      "raw": [
+        "tempo",
+        "2",
+        "Chord attacks double in speed and stay faster."
+      ],
+      "label": "tempo",
+      "time": 2.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301215.6639962,
+      "utc": 1798301218.6436675,
+      "seconds": 2.9796712398529053,
+      "raw": [
+        "tempo",
+        "2",
+        "Attacks become twice as frequent from two seconds onward."
+      ],
+      "label": "tempo",
+      "time": 2.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0006678999634459615,
+      "label": "tempo",
+      "time": 2.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "timbre",
+    "at": 4,
+    "seed": 8611519757068220,
+    "wav": "a924d5b726a42eea8ef272ef104146325c4d5dc710e37c65570a7117359e27e1",
+    "png": "82a8b5e0d97561a8f264041517873d1dc131c565896609e24bc66f30d308aa61",
+    "trial": 5,
+    "image_slot": 7,
+    "audio": {
+      "dispatch": 1798301182.0187392,
+      "utc": 1798301187.0068567,
+      "seconds": 4.988117456436157,
+      "raw": [
+        "alternate",
+        "4",
+        "A bright metallic pair of notes gives way to soft chords again."
+      ],
+      "label": "alternate",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": false,
+      "timed": true,
+      "success": false
+    },
+    "visual": {
+      "dispatch": 1798301197.2696195,
+      "utc": 1798301201.5532403,
+      "seconds": 4.283620834350586,
+      "raw": [
+        "timbre",
+        "4",
+        "Upper harmonic bands appear and extend through the end."
+      ],
+      "label": "timbre",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0007272000657394528,
+      "label": "timbre",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "none",
+    "at": null,
+    "seed": 3307289932216355,
+    "wav": "06f16ac1c3c480218938fddb5a41c81c5c4c257bad420324a69c9ca48d90e9e3",
+    "png": "f921e14b5e555322a66eecaca5c7bda3a6e103bae12c62f3e191aa548f1451b6",
+    "trial": 6,
+    "image_slot": 6,
+    "audio": {
+      "dispatch": 1798301187.3880198,
+      "utc": 1798301192.266986,
+      "seconds": 4.8789660930633545,
+      "raw": [
+        "none",
+        "-",
+        "The same four-note sequence repeats with steady tone and spacing."
+      ],
+      "label": "none",
+      "time": null,
+      "status": "valid",
+      "correct_class": true,
+      "timed": false,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301192.6584992,
+      "utc": 1798301196.8895411,
+      "seconds": 4.23104190826416,
+      "raw": [
+        "none",
+        "-",
+        "The same four pulses and spectral bands recur across the plot."
+      ],
+      "label": "none",
+      "time": null,
+      "status": "valid",
+      "correct_class": true,
+      "timed": false,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0007857000455260277,
+      "label": "none",
+      "time": null,
+      "status": "valid",
+      "correct_class": true,
+      "timed": false,
+      "success": true
+    }
+  }
+]

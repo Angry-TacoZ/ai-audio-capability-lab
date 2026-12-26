@@ -1,0 +1,302 @@
+[
+  {
+    "kind": "timbre",
+    "at": 3.5,
+    "seed": 5632887327009678,
+    "wav": "39208c1a1ce24546b49035257c2fb449784cbdb51e7b9df8f52d654cbae06b84",
+    "png": "addc60d5c3782c26a5c57140fbfba09b004577892e42b2c3a6cfbd02d61eb14a",
+    "trial": 1,
+    "image_slot": 7,
+    "audio": {
+      "dispatch": 1798301147.4855435,
+      "utc": 1798301152.2303874,
+      "seconds": 4.74484395980835,
+      "raw": [
+        "timbre",
+        "3.5",
+        "Soft rounded notes turn bright and metallic for the rest of the clip."
+      ],
+      "label": "timbre",
+      "time": 3.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301181.6885054,
+      "utc": 1798301185.116995,
+      "seconds": 3.4284896850585938,
+      "raw": [
+        "timbre",
+        "3.5",
+        "Many additional upper harmonics appear and persist across notes."
+      ],
+      "label": "timbre",
+      "time": 3.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0027145000640302896,
+      "label": "timbre",
+      "time": 3.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "none",
+    "at": null,
+    "seed": 7114668057272991,
+    "wav": "3bf17670e729c6cb914fb5ee159047c207efa1f4a89dcc2fbb9c5514a9b8a118",
+    "png": "043492f9b86f93a99b90993eb505bbbdc4d9190c209d0a9fb24152f65b698066",
+    "trial": 2,
+    "image_slot": 8,
+    "audio": {
+      "dispatch": 1798301152.618982,
+      "utc": 1798301157.0642629,
+      "seconds": 4.4452807903289795,
+      "raw": [
+        "none",
+        "-",
+        "The same soft pulse and note pattern recur at steady volume."
+      ],
+      "label": "none",
+      "time": null,
+      "status": "valid",
+      "correct_class": true,
+      "timed": false,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301185.5035465,
+      "utc": 1798301190.0443015,
+      "seconds": 4.540755033493042,
+      "raw": [
+        "none",
+        "-",
+        "The same frequency pattern and evenly spaced peaks repeat throughout."
+      ],
+      "label": "none",
+      "time": null,
+      "status": "valid",
+      "correct_class": true,
+      "timed": false,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0007116999477148056,
+      "label": "none",
+      "time": null,
+      "status": "valid",
+      "correct_class": true,
+      "timed": false,
+      "success": true
+    }
+  },
+  {
+    "kind": "key",
+    "at": 3.5,
+    "seed": 5410268428846424,
+    "wav": "87ff3ab3e1b2c96478d94a0672bf3de87df1f4d351e3b8f3b493b9c30afed7ee",
+    "png": "dfdbe79dc3aeaf0b07ba40087e82b6857ed87a61897ee8b1e79b51f5f661e894",
+    "trial": 3,
+    "image_slot": 6,
+    "audio": {
+      "dispatch": 1798301157.451751,
+      "utc": 1798301162.3614893,
+      "seconds": 4.909738302230835,
+      "raw": [
+        "key",
+        "3.5",
+        "The pattern moves to higher pitches with the same tone and pacing."
+      ],
+      "label": "key",
+      "time": 3.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301177.6956747,
+      "utc": 1798301181.3044286,
+      "seconds": 3.6087539196014404,
+      "raw": [
+        "key",
+        "3.5",
+        "The stacked frequency bands move upward together while pulse spacing stays steady."
+      ],
+      "label": "key",
+      "time": 3.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0007265000604093075,
+      "label": "key",
+      "time": 3.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "key",
+    "at": 2,
+    "seed": 595997431083614,
+    "wav": "d241d59203aae750eb19489f512bb813d46c93d57a5108cff8eb387f6d9991a7",
+    "png": "388bc5d57aa32ba9349bb381af0eac7fd5421dbc3f66f192f381b3ae27994c44",
+    "trial": 4,
+    "image_slot": 10,
+    "audio": {
+      "dispatch": 1798301162.7487655,
+      "utc": 1798301167.4619536,
+      "seconds": 4.713188171386719,
+      "raw": [
+        "key",
+        "2",
+        "The recurring sequence shifts higher and stays there."
+      ],
+      "label": "key",
+      "time": 2.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301194.7353945,
+      "utc": 1798301199.927785,
+      "seconds": 5.192390441894531,
+      "raw": [
+        "key",
+        "2",
+        "The repeated pitch contour reappears higher along with higher bass bands."
+      ],
+      "label": "key",
+      "time": 2.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0007408000528812408,
+      "label": "key",
+      "time": 2.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "drop",
+    "at": 2.5,
+    "seed": 7832092839567932,
+    "wav": "d1d2a48687e1d4425d573921c45dc762e860019d6cb65a600aaad80c89643226",
+    "png": "2d6ba1a698fa6118497ed788e40babe9aeda92da09dd1c2ba8f32ba1c5605a84",
+    "trial": 5,
+    "image_slot": 11,
+    "audio": {
+      "dispatch": 1798301167.8445952,
+      "utc": 1798301172.0808291,
+      "seconds": 4.236233949661255,
+      "raw": [
+        "drop",
+        "2.5",
+        "The notes grow louder then abruptly fall to a quiet level."
+      ],
+      "label": "drop",
+      "time": 2.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301200.3116887,
+      "utc": 1798301205.814262,
+      "seconds": 5.502573251724243,
+      "raw": [
+        "drop",
+        "2.5",
+        "After rising peaks the amplitude abruptly falls and remains low."
+      ],
+      "label": "drop",
+      "time": 2.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0007152999751269817,
+      "label": "drop",
+      "time": 2.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "key",
+    "at": 3,
+    "seed": 6148941758781754,
+    "wav": "49f23be1fea0c4b8b8d2f1cd1433a597bd75e60d09f6ac7511aaab9e2b72ab87",
+    "png": "67c2739f47c574df5bb4009fc81896ab65ac578407bee2fb4e8fa1c600883b1b",
+    "trial": 6,
+    "image_slot": 9,
+    "audio": {
+      "dispatch": 1798301172.4634688,
+      "utc": 1798301177.3056757,
+      "seconds": 4.842206954956055,
+      "raw": [
+        "key",
+        "3",
+        "The low and high notes of the repeating figure both shift upward."
+      ],
+      "label": "key",
+      "time": 3.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301190.4154885,
+      "utc": 1798301194.3410988,
+      "seconds": 3.925610303878784,
+      "raw": [
+        "key",
+        "3",
+        "The low bands and recurring top line shift upward with unchanged note spacing."
+      ],
+      "label": "key",
+      "time": 3.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0007165001006796956,
+      "label": "key",
+      "time": 3.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  }
+]

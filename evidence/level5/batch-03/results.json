@@ -1,0 +1,302 @@
+[
+  {
+    "kind": "none",
+    "at": null,
+    "seed": 4809846512984835,
+    "wav": "a6e6f2b31f677d69f41c866e73f8fa9cc3c4bdd93cabac00891d97afeafe8feb",
+    "png": "dd1b84d967764892ba09ed4a6b78f25ced10fab1587472f75f196b2f10656af5",
+    "trial": 1,
+    "image_slot": 8,
+    "audio": {
+      "dispatch": 1798301053.1912532,
+      "utc": 1798301058.3478413,
+      "seconds": 5.156588077545166,
+      "raw": [
+        "none",
+        "-",
+        "The same rounded notes repeat at a steady pace and level."
+      ],
+      "label": "none",
+      "time": null,
+      "status": "valid",
+      "correct_class": true,
+      "timed": false,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301091.6382608,
+      "utc": 1798301095.5303423,
+      "seconds": 3.8920814990997314,
+      "raw": [
+        "none",
+        "-",
+        "The same band sequence repeats three times at equal spacing and similar amplitude."
+      ],
+      "label": "none",
+      "time": null,
+      "status": "valid",
+      "correct_class": true,
+      "timed": false,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0026718999724835157,
+      "label": "none",
+      "time": null,
+      "status": "valid",
+      "correct_class": true,
+      "timed": false,
+      "success": true
+    }
+  },
+  {
+    "kind": "tempo",
+    "at": 4,
+    "seed": 1215693602009667,
+    "wav": "95a7750c0585ab375642244cb07eed1d5f4e2f6b36fd4707f18081b865bdd123",
+    "png": "1a3b078745095d10c403c561f2dbfd4e0be811b201968b405d1b0137206f2e2a",
+    "trial": 2,
+    "image_slot": 9,
+    "audio": {
+      "dispatch": 1798301058.7499568,
+      "utc": 1798301063.1402893,
+      "seconds": 4.390332460403442,
+      "raw": [
+        "tempo",
+        "4",
+        "The beats become much more closely spaced in the last two seconds."
+      ],
+      "label": "tempo",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301095.9326272,
+      "utc": 1798301099.0585234,
+      "seconds": 3.1258962154388428,
+      "raw": [
+        "tempo",
+        "4",
+        "Waveform attacks become twice as frequent at four seconds."
+      ],
+      "label": "tempo",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0006942999316379428,
+      "label": "tempo",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "key",
+    "at": 4,
+    "seed": 4516643772626166,
+    "wav": "0af681c6b38562bfcc9d94edf4ec081565496bd6a3a5cb5b80425f97ce84c2e3",
+    "png": "114f4360723cffb956b562c18cc84e937ab4cae4ba2fb801ad446a1783f9fa71",
+    "trial": 3,
+    "image_slot": 10,
+    "audio": {
+      "dispatch": 1798301063.520223,
+      "utc": 1798301068.3709424,
+      "seconds": 4.850719451904297,
+      "raw": [
+        "key",
+        "4",
+        "The chord pattern shifts up in pitch while keeping the pulse."
+      ],
+      "label": "key",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301099.441238,
+      "utc": 1798301102.7897573,
+      "seconds": 3.3485193252563477,
+      "raw": [
+        "key",
+        "4",
+        "The final phrase repeats the earlier shape with higher frequency bands."
+      ],
+      "label": "key",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0007088000420480967,
+      "label": "key",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "crescendo",
+    "at": 3.5,
+    "seed": 3372953013012618,
+    "wav": "3c0f7b884849e0fffd0fe24e224236f1b06f8cbd1bd7db172d364d5477be2d51",
+    "png": "7a3379ac54edbf09f8024e1651dc3a720b35d69979c03610c77399f08c319b2d",
+    "trial": 4,
+    "image_slot": 7,
+    "audio": {
+      "dispatch": 1798301068.756711,
+      "utc": 1798301073.4695706,
+      "seconds": 4.712859630584717,
+      "raw": [
+        "crescendo",
+        "4",
+        "A quiet repeated figure grows louder toward the end."
+      ],
+      "label": "crescendo",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301087.8320081,
+      "utc": 1798301091.2532957,
+      "seconds": 3.4212875366210938,
+      "raw": [
+        "crescendo",
+        "4",
+        "Successive waveform peaks grow steadily larger through the last four beats."
+      ],
+      "label": "crescendo",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0006949000526219606,
+      "label": "crescendo",
+      "time": 4.0,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "tempo",
+    "at": 2.5,
+    "seed": 3745335485789544,
+    "wav": "413011eb2906f39b508a7d117d8d4643deb919fe1625a8fbfda01ac4bf24dcd5",
+    "png": "9614844819bcc2bc7ebacfc03517a5c4daab677557aa19b0cf4f2ff3671f76f3",
+    "trial": 5,
+    "image_slot": 11,
+    "audio": {
+      "dispatch": 1798301073.8671281,
+      "utc": 1798301078.4555387,
+      "seconds": 4.5884106159210205,
+      "raw": [
+        "tempo",
+        "2.5",
+        "The alternating chords speed up and keep the faster pulse."
+      ],
+      "label": "tempo",
+      "time": 2.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301103.1847506,
+      "utc": 1798301106.5423205,
+      "seconds": 3.357569932937622,
+      "raw": [
+        "tempo",
+        "2.5",
+        "The waveform peaks switch to half their initial spacing."
+      ],
+      "label": "tempo",
+      "time": 2.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.000694400048814714,
+      "label": "tempo",
+      "time": 2.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  },
+  {
+    "kind": "key",
+    "at": 2.5,
+    "seed": 1802074195148207,
+    "wav": "1b5264a965ca9a67af661d1686fcbd2c8829c830f70f6fc3ab4f8d20d0961bef",
+    "png": "62d2b096f741517d7d27cee502105d566f546f07b35e7b9b3d8bcb919ab09ec3",
+    "trial": 6,
+    "image_slot": 6,
+    "audio": {
+      "dispatch": 1798301078.8664205,
+      "utc": 1798301083.8963864,
+      "seconds": 5.029965877532959,
+      "raw": [
+        "key",
+        "2.5",
+        "The repeating progression moves to a higher register."
+      ],
+      "label": "key",
+      "time": 2.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "visual": {
+      "dispatch": 1798301084.2793267,
+      "utc": 1798301087.4173522,
+      "seconds": 3.1380255222320557,
+      "raw": [
+        "key",
+        "2.5",
+        "The bright horizontal bands move upward together from the second phrase."
+      ],
+      "label": "key",
+      "time": 2.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    },
+    "dsp": {
+      "seconds": 0.0007914999732747674,
+      "label": "key",
+      "time": 2.5,
+      "status": "valid",
+      "correct_class": true,
+      "timed": true,
+      "success": true
+    }
+  }
+]
